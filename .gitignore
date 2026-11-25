@@ -1,0 +1,10 @@
+.venv/
+.uv-cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.matplotlib/
+artifacts/
+data/*.zip
+data/ff10_daily.csv
+*.egg-info/
