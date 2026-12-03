@@ -1,8 +1,8 @@
 {
   "date": "2026-12-04",
   "reason": "Superseded historical folds 01-08; current independent-fold checkpoints retained. Fold00 legacy retained for multimodal v2.",
-  "removed_files": 343,
-  "removed_bytes": 624451667,
+  "removed_files": 353,
+  "removed_bytes": 634181005,
   "files": [
     {
       "path": "results/cpre/nine_fold/README.md",
@@ -1718,6 +1718,56 @@
       "path": "checkpoints/multimodal/fold00/sft/latest.pt",
       "bytes": 1874429,
       "sha256": "ec91cee4603167bcba50ee965fc4da55dfc28dd7b6583936ef00e1b8b7222354"
+    },
+    {
+      "path": "configs/recorded/cpre/fold00/etf10_wf_00_conditional_rolling_tempmid_gate_controls_config.json",
+      "bytes": 848,
+      "sha256": "3b551c7707abafda8b3b5b242edea2750c611e8bd27f83ab158d63979fb0b6cd"
+    },
+    {
+      "path": "runs/cpre/fold00/etf10_wf_00_conditional_rolling_tempmid_gate_controls_full.log",
+      "bytes": 10180,
+      "sha256": "921c25ad453d71463b3ef7342370a3f11360ffc4255bd01526764e7e85c2ad98"
+    },
+    {
+      "path": "results/cpre/fold00/etf10_wf_00_conditional_rolling_tempmid_gate_controls_summary.csv",
+      "bytes": 10943,
+      "sha256": "edc52169c6cfc4e7b1b20d7b0b9ff9a525c2709c44672df0e8148a2f20875295"
+    },
+    {
+      "path": "configs/recorded/cpre/fold00/etf10_wf_00_conditional_rolling_tempmid_rl_config.json",
+      "bytes": 5023,
+      "sha256": "4d2a1e5139bbf274d8b7a546e8dd785f77de3e6d8282c006b3bf70dc8061e0c8"
+    },
+    {
+      "path": "results/cpre/fold00/etf10_wf_00_conditional_rolling_tempmid_rl_eval_summary.csv",
+      "bytes": 740,
+      "sha256": "f325c124c6183b1be3e888afcba2bcfbe349cf634a1ff74e6e71859877a7cbd4"
+    },
+    {
+      "path": "checkpoints/cpre/fold00/etf10_wf_00_conditional_rolling_tempmid_rl_gate_rl.pt",
+      "bytes": 2040229,
+      "sha256": "cf0b2e3bfc84a58213049dbb4bdaf89f389652a1389ee57f230e6ec0b2f647b9"
+    },
+    {
+      "path": "results/cpre/fold00/etf10_wf_00_conditional_rolling_tempmid_rl_history.csv",
+      "bytes": 692,
+      "sha256": "70c91494e27bd04ceee1259df3aba88c4aaf151c6593e461961eb6296f414efa"
+    },
+    {
+      "path": "checkpoints/cpre/fold00/etf10_wf_00_conditional_rolling_tempmid_rl_joint.pt",
+      "bytes": 2040089,
+      "sha256": "02231b2032ea4f645ca6ed533c5dd4cf207832a27e1cc638ec5d7ee0fcdb3b65"
+    },
+    {
+      "path": "checkpoints/cpre/fold00/etf10_wf_00_conditional_rolling_tempmid_rl_nft.pt",
+      "bytes": 2039949,
+      "sha256": "f558be76a14edfe6b8b06e2c3f00347ab7de8916623ca95f484576abffca7d27"
+    },
+    {
+      "path": "checkpoints/cpre/fold00/etf10_wf_00_risk_budget_nft_selected.pt",
+      "bytes": 3580645,
+      "sha256": "063d793580d0fe82717c18589c740428e5aaace8ab38e0039f368ebbdcc73bcf"
     }
   ]
 }

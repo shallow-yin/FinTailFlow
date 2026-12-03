@@ -9,8 +9,8 @@
     },
     {
       "name": "fintailflow-multimodal-dependencies-v0.2.0.tar.gz",
-      "bytes": 99350814,
-      "sha256": "78d55226af504017ee69ad39c9ef5a372282fca42f7ee79ae69e5632ea7c3350",
+      "bytes": 90458550,
+      "sha256": "3a6b8f99a68303baf289d171573b570468737fc174709e81043534d1ff6f1798",
       "url": "https://github.com/shallow-yin/FinTailFlow/releases/download/v0.2.0-independent-folds/fintailflow-multimodal-dependencies-v0.2.0.tar.gz"
     }
   ]
