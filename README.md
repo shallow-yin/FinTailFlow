@@ -4,7 +4,7 @@
 
 A reproducible research and engineering project for conditional flow portfolio policies.
 
-本项目探索如何把生成式模型输出的多日资产配置计划，转换为每天可执行的持有、延续或修订决策。项目展示既包含模型实验，也包含训练/部署一致性修复、时间泄漏审计、独立实验编排和结果追溯。当前九折实验已完成；这是研究项目代码与实验记录，不宣称已经发表论文。
+本项目探索如何把生成式模型输出的多日资产配置计划，转换为每天可执行的持有、延续或修订决策。项目展示既包含模型实验，也包含训练/部署一致性修复、时间泄漏审计、独立实验编排和结果追溯。当前九折实验已完成；这是研究项目代码与实验记录。
 
 ## 项目概览
 
@@ -97,5 +97,3 @@ tests/                状态更新、时间索引、条件采样等回归测试
 3. [多峰模型的经验](docs/lessons/03_multimodal_findings.md)：模式多样性、经济约束与执行规则之间的区别。
 
 [项目成果导览](docs/PROJECT_OVERVIEW.md) · [历史审计](docs/AUDIT.md) · [局限与待办](docs/LIMITATIONS.md)
-
-目录组织参考 [FinRL](https://github.com/AI4Finance-Foundation/FinRL) 与 [Qlib](https://github.com/microsoft/qlib) 的源码、工作流、文档和测试分层；未复制其方法实现。
