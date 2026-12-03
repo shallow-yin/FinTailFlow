@@ -1,0 +1,15 @@
+{
+  "data": "data/etf10_daily_returns.csv",
+  "epochs": 40,
+  "patience": 8,
+  "batch_size": 256,
+  "lr": 0.0002,
+  "seed": 20261130,
+  "encoder": "tcn",
+  "window": 60,
+  "horizon": 5,
+  "train_start_index": 60,
+  "train_end_index": 2076,
+  "validation_end_index": 2328,
+  "out": "artifacts/etf10_wf_00_market.pt"
+}

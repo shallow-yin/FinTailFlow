@@ -25,19 +25,21 @@ def window_split_stops(
 
 
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument("--data",default="data/ff10_daily.csv"); ap.add_argument("--epochs",type=int,default=50); ap.add_argument("--patience",type=int,default=8); ap.add_argument("--batch-size",type=int,default=256); ap.add_argument("--lr",type=float,default=2e-4); ap.add_argument("--seed",type=int,default=20261123); ap.add_argument("--encoder",choices=["mlp","tcn","long_tcn"],default="mlp"); ap.add_argument("--window",type=int,default=60); ap.add_argument("--horizon",type=int,default=1); ap.add_argument("--out",default="artifacts/cfm.pt"); args=ap.parse_args()
+    ap=argparse.ArgumentParser(); ap.add_argument("--data",default="data/ff10_daily.csv"); ap.add_argument("--epochs",type=int,default=50); ap.add_argument("--patience",type=int,default=8); ap.add_argument("--batch-size",type=int,default=256); ap.add_argument("--lr",type=float,default=2e-4); ap.add_argument("--seed",type=int,default=20261123); ap.add_argument("--device",choices=["cpu","cuda"],default=None); ap.add_argument("--encoder",choices=["mlp","tcn","long_tcn"],default="mlp"); ap.add_argument("--window",type=int,default=60); ap.add_argument("--horizon",type=int,default=1); ap.add_argument("--train-start-index",type=int,default=0); ap.add_argument("--train-end-index",type=int,default=None); ap.add_argument("--validation-end-index",type=int,default=None); ap.add_argument("--out",default="artifacts/cfm.pt"); args=ap.parse_args()
     random.seed(args.seed); np.random.seed(args.seed); torch.manual_seed(args.seed)
     df = load_ff10(Path(args.data))
     config = DataConfig(window=args.window)
     train, validation, _ = chronological_splits(df, config)
     cols = [c for c in df.columns if c != "date"]
     raw = df[cols].to_numpy(np.float32)
-    cut = len(train)
-    validation_cut = cut + len(validation)
-    if cut <= config.window or not len(validation) or validation_cut == len(raw):
-        ap.error("dataset is too short for a 60-day window and three splits")
-    mu = raw[:cut].mean(0)
-    sd = raw[:cut].std(0) + 1e-6
+    cut = len(train) if args.train_end_index is None else args.train_end_index
+    validation_cut = cut + len(validation) if args.validation_end_index is None else args.validation_end_index
+    if cut <= config.window + args.horizon or not cut < validation_cut < len(raw) or not 0 <= args.train_start_index < cut or max(0, args.train_start_index - config.window) >= cut - config.window - (args.horizon - 1):
+        ap.error("split indices must leave a nonempty train, validation, and test period")
+    if args.train_start_index and args.train_start_index < config.window:
+        ap.error("train-start-index needs earlier lookback rows")
+    mu = raw[args.train_start_index:cut].mean(0)
+    sd = raw[args.train_start_index:cut].std(0) + 1e-6
     if args.horizon == 1:
         X, Y = make_windows((raw - mu) / sd, config.window)
     else:
@@ -49,9 +51,14 @@ def main():
         config.window,
         args.horizon,
     )
-    ds=TensorDataset(torch.tensor(X[:train_end]),torch.tensor(Y[:train_end])); vds=TensorDataset(torch.tensor(X[train_end:val_end]),torch.tensor(Y[train_end:val_end])); dl=DataLoader(ds,args.batch_size,shuffle=True); vdl=DataLoader(vds,args.batch_size)
+    sample_start = max(0, args.train_start_index - config.window)
+    # Each sample i predicts dates i+window through i+window+horizon-1.
+    # Validation begins exactly at the first validation target date; its
+    # historical input window may read earlier training observations.
+    val_start = cut - config.window
+    ds=TensorDataset(torch.tensor(X[sample_start:train_end]),torch.tensor(Y[sample_start:train_end])); vds=TensorDataset(torch.tensor(X[val_start:val_end]),torch.tensor(Y[val_start:val_end])); dl=DataLoader(ds,args.batch_size,shuffle=True); vdl=DataLoader(vds,args.batch_size)
     output_dim = len(cols) * args.horizon
-    dev="cuda" if torch.cuda.is_available() else "cpu"; model=VectorField(config.window * len(cols), output_dim, encoder=args.encoder, window=config.window, assets=len(cols)).to(dev); opt=torch.optim.AdamW(model.parameters(),lr=args.lr)
+    dev=args.device or ("cuda" if torch.cuda.is_available() else "cpu"); model=VectorField(config.window * len(cols), output_dim, encoder=args.encoder, window=config.window, assets=len(cols)).to(dev); opt=torch.optim.AdamW(model.parameters(),lr=args.lr)
     history=[]; best_loss=float("inf"); best_state=None; stale=0
     for ep in range(1,args.epochs+1):
         total=0.; count=0
@@ -71,9 +78,10 @@ def main():
     if best_state is not None: model.load_state_dict(best_state)
     splits = {
         "train_end": cut,
+        "train_start": args.train_start_index,
         "val_end": validation_cut,
-        "train_samples": train_end,
-        "validation_samples": val_end - train_end,
+        "train_samples": train_end - sample_start,
+        "validation_samples": val_end - val_start,
         "horizon_boundary_safe": True,
     }
     torch.save(

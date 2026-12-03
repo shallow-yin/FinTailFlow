@@ -1,0 +1,223 @@
+{
+  "folds": [
+    {
+      "fold": 0,
+      "conditional_rows": 1008,
+      "replay_exact": true,
+      "baseline_rows": 1260,
+      "direct_v3_bc_nft_daily_equal": true,
+      "direct_v3_bc_nft_weights_equal": true,
+      "nft_branches": 512,
+      "nft_max_training_index_exclusive": 2015,
+      "sampling_seed_rows": 40,
+      "sampling_modes": [
+        "mean128",
+        "single"
+      ],
+      "sampling_seed_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "fold": 1,
+      "conditional_rows": 1008,
+      "replay_exact": true,
+      "baseline_rows": 1260,
+      "direct_v3_bc_nft_daily_equal": true,
+      "direct_v3_bc_nft_weights_equal": true,
+      "nft_branches": 512,
+      "nft_max_training_index_exclusive": 2015,
+      "sampling_seed_rows": 40,
+      "sampling_modes": [
+        "mean128",
+        "single"
+      ],
+      "sampling_seed_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "fold": 2,
+      "conditional_rows": 1008,
+      "replay_exact": true,
+      "baseline_rows": 1260,
+      "direct_v3_bc_nft_daily_equal": true,
+      "direct_v3_bc_nft_weights_equal": true,
+      "nft_branches": 512,
+      "nft_max_training_index_exclusive": 2015,
+      "sampling_seed_rows": 40,
+      "sampling_modes": [
+        "mean128",
+        "single"
+      ],
+      "sampling_seed_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "fold": 3,
+      "conditional_rows": 1008,
+      "replay_exact": true,
+      "baseline_rows": 1260,
+      "direct_v3_bc_nft_daily_equal": true,
+      "direct_v3_bc_nft_weights_equal": true,
+      "nft_branches": 512,
+      "nft_max_training_index_exclusive": 2015,
+      "sampling_seed_rows": 40,
+      "sampling_modes": [
+        "mean128",
+        "single"
+      ],
+      "sampling_seed_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "fold": 4,
+      "conditional_rows": 1008,
+      "replay_exact": true,
+      "baseline_rows": 1260,
+      "direct_v3_bc_nft_daily_equal": true,
+      "direct_v3_bc_nft_weights_equal": true,
+      "nft_branches": 512,
+      "nft_max_training_index_exclusive": 2015,
+      "sampling_seed_rows": 40,
+      "sampling_modes": [
+        "mean128",
+        "single"
+      ],
+      "sampling_seed_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "fold": 5,
+      "conditional_rows": 1008,
+      "replay_exact": true,
+      "baseline_rows": 1260,
+      "direct_v3_bc_nft_daily_equal": true,
+      "direct_v3_bc_nft_weights_equal": true,
+      "nft_branches": 512,
+      "nft_max_training_index_exclusive": 2015,
+      "sampling_seed_rows": 40,
+      "sampling_modes": [
+        "mean128",
+        "single"
+      ],
+      "sampling_seed_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "fold": 6,
+      "conditional_rows": 1008,
+      "replay_exact": true,
+      "baseline_rows": 1260,
+      "direct_v3_bc_nft_daily_equal": true,
+      "direct_v3_bc_nft_weights_equal": true,
+      "nft_branches": 512,
+      "nft_max_training_index_exclusive": 2015,
+      "sampling_seed_rows": 40,
+      "sampling_modes": [
+        "mean128",
+        "single"
+      ],
+      "sampling_seed_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "fold": 7,
+      "conditional_rows": 1008,
+      "replay_exact": true,
+      "baseline_rows": 1260,
+      "direct_v3_bc_nft_daily_equal": true,
+      "direct_v3_bc_nft_weights_equal": true,
+      "nft_branches": 512,
+      "nft_max_training_index_exclusive": 2015,
+      "sampling_seed_rows": 40,
+      "sampling_modes": [
+        "mean128",
+        "single"
+      ],
+      "sampling_seed_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "fold": 8,
+      "conditional_rows": 1008,
+      "replay_exact": true,
+      "baseline_rows": 1260,
+      "direct_v3_bc_nft_daily_equal": true,
+      "direct_v3_bc_nft_weights_equal": true,
+      "nft_branches": 512,
+      "nft_max_training_index_exclusive": 2015,
+      "sampling_seed_rows": 40,
+      "sampling_modes": [
+        "mean128",
+        "single"
+      ],
+      "sampling_seed_offsets": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "label_mapping": {
+    "Direct V3 BC": "On-policy Direct V3 BC"
+  },
+  "excluded_duplicate": "Direct V3 NFT: NFT iterations=0, daily BC/NFT outputs identical",
+  "mean_definition": "arithmetic mean of nine fold metrics, not pooled-date CAGR",
+  "sampling_seeds": {
+    "interpretation": "fixed trained checkpoints; sampling seeds are not independent training seeds",
+    "available_folds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "arm_mode_seed_coverage_consistent": true,
+    "configuration_source": "observed seed detail CSV and evaluator defaults; no separate seed CLI config was saved"
+  }
+}

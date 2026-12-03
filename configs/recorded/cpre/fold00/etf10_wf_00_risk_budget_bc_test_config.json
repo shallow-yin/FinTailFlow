@@ -1,0 +1,43 @@
+{
+  "data": "data/etf10_daily_returns.csv",
+  "market_checkpoint": "artifacts/etf10_wf_00_market.pt",
+  "controller": "artifacts/etf10_wf_00_risk_budget_nft_selected.pt",
+  "scenario_cache": "artifacts/etf10_wf_00_scenarios.npz",
+  "condition_source": "market",
+  "momentum_lookback": 60,
+  "test_offset": 0,
+  "test_days": 252,
+  "proposal_scenarios": 32,
+  "scoring_scenarios": 32,
+  "residual_flow_steps": 20,
+  "gate_bootstrap_samples": 256,
+  "gate_confidence": 0.95,
+  "gate_mode": "none",
+  "latent_mode": "plan",
+  "transaction_cost_bps": 10.0,
+  "cvar_alpha": 0.05,
+  "risk_weight": 0.1,
+  "fixed_action_horizon": 3,
+  "volatility_days": 250,
+  "seed": 20261130,
+  "device": "cpu",
+  "save_every": 25,
+  "out": "artifacts/etf10_wf_00_risk_budget_bc_test.csv",
+  "architecture": "direct_v3",
+  "test_dates": [
+    "2016-08-30",
+    "2017-08-29"
+  ],
+  "controller_train_dates": [
+    "2007-08-28",
+    "2015-08-28"
+  ],
+  "controller_validation_dates": [
+    "2015-08-31",
+    "2016-08-29"
+  ],
+  "checkpoint_selected_iteration": 0,
+  "checkpoint_stage": "unspecified",
+  "absolute_test_start": 2328,
+  "absolute_test_end": 2580
+}

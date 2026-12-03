@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: Please cite this software repository when using its code or experimental artifacts.
+title: FinTailFlow
+version: 0.2.0
+type: software
+authors:
+  - name: shallow-yin
+repository-code: https://github.com/shallow-yin/FinTailFlow
+url: https://github.com/shallow-yin/FinTailFlow
+date-released: '2026-12-04'

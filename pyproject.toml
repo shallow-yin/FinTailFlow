@@ -1,7 +1,7 @@
 [project]
 name = "fintailflow"
-version = "0.1.0"
-description = "Conditional rectified flow scenarios for Fama-French industry returns"
+version = "0.2.0"
+description = "Conditional flow portfolio policies: C-pre and multimodal teacher training"
 requires-python = ">=3.10"
 dependencies = [
   "numpy>=1.26",
@@ -11,10 +11,8 @@ dependencies = [
   "tqdm>=4.66",
 ]
 
-[project.scripts]
-fintailflow-prepare = "fintailflow.cli:prepare"
-fintailflow-train = "fintailflow.cli:train"
-fintailflow-evaluate = "fintailflow.cli:evaluate"
+[project.optional-dependencies]
+dev = ["pytest>=8"]
 
 [build-system]
 requires = ["setuptools>=68"]

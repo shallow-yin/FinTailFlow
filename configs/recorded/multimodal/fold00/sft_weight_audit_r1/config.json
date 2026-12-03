@@ -1,0 +1,11 @@
+{
+  "fold": "fold00",
+  "device": "cuda",
+  "run_root": "artifacts/multimodal_teacher_v2",
+  "out": "artifacts/multimodal_teacher_v2/fold00/sft_weight_audit_r1",
+  "states": 8,
+  "candidates": 32,
+  "temperature": 0.0,
+  "checkpoint": [],
+  "seed": null
+}

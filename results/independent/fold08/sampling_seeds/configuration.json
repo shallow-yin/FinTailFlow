@@ -1,0 +1,29 @@
+{
+  "source": "observed seed_comparison.csv; original CLI configuration was not saved",
+  "trained_checkpoint": "same fold-local fixed checkpoints as conditional evaluation",
+  "modes": [
+    "mean128",
+    "single"
+  ],
+  "arms": [
+    "A: gate + CL-BC",
+    "B: gate + Rolling FM",
+    "C-post: NFT + Gate C",
+    "C-pre: NFT + Gate B"
+  ],
+  "seed_offsets": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seeds": [
+    20261201,
+    20261202,
+    20261203,
+    20261204,
+    20261205
+  ],
+  "training_seeds": false
+}

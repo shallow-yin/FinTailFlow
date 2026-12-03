@@ -1,0 +1,20 @@
+{
+  "fold": "fold00",
+  "device": "cuda",
+  "run_root": "artifacts/multimodal_teacher_v2",
+  "initial_checkpoint": null,
+  "out": null,
+  "iterations": 3,
+  "epochs": 10,
+  "states": 32,
+  "candidates": 32,
+  "batch_size": 32,
+  "learning_rate": 1e-05,
+  "temperature": 0.0,
+  "mix": 0.2,
+  "trainable": "all",
+  "validation_k": 32,
+  "validation_executions": "mean,random",
+  "seed": null,
+  "smoke": false
+}

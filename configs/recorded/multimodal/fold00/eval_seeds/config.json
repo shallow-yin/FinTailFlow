@@ -1,0 +1,12 @@
+{
+  "fold": "fold00",
+  "device": "cuda",
+  "run_root": "artifacts/multimodal_teacher_v2",
+  "out": null,
+  "executions": "mean,random",
+  "k_candidates": 128,
+  "seed_count": 5,
+  "seeds": "",
+  "skip_baseline": false,
+  "save_daily": false
+}

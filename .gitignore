@@ -1,10 +1,21 @@
+# Local environments and generated files
 .venv/
 .uv-cache/
 __pycache__/
 *.py[cod]
 .pytest_cache/
-.matplotlib/
-artifacts/
-data/*.zip
-data/ff10_daily.csv
 *.egg-info/
+build/
+dist/
+.claude/
+.env*
+# Data, binary checkpoints, cache, and compatibility aliases stay local.
+artifacts/
+runs/
+data/**
+!data/README.md
+checkpoints/**
+!checkpoints/README.md
+*.pt
+*.npz
+*.log

@@ -1,0 +1,7 @@
+{
+  "fold": "fold00",
+  "checkpoint": "artifacts/etf10_wf_00_conditional_rolling_tempmid_nft.pt",
+  "sha256": "d33c88162c8a89d328e695510d245257a15ec371143f955a01334495150067ef",
+  "recorded_sha256": "d33c88162c8a89d328e695510d245257a15ec371143f955a01334495150067ef",
+  "sha256_match": true
+}

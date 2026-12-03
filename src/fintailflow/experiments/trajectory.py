@@ -115,6 +115,43 @@ def optimize_fixed_weight_policy(
     return torch.softmax(logits.detach(), dim=-1).cpu().numpy()
 
 
+def trajectory_plan_utility(
+    paths: np.ndarray,
+    plan: np.ndarray,
+    holdings: np.ndarray,
+    *,
+    cvar_weight: float,
+    transaction_cost: float,
+    alpha: float,
+) -> dict[str, float]:
+    """Evaluate a fixed plan with the strict self-financing teacher objective."""
+    paths = np.asarray(paths, dtype=float)
+    plan = np.asarray(plan, dtype=float)
+    holdings = np.asarray(holdings, dtype=float)
+    if paths.ndim != 3 or plan.shape != paths.shape[1:]:
+        raise ValueError("paths and plan must have shapes [S,H,A] and [H,A]")
+    scenario_holdings = np.repeat(holdings[None], len(paths), axis=0)
+    wealth = np.ones(len(paths), dtype=float)
+    turnover_by_day = []
+    for day, target in enumerate(plan):
+        turnover = 0.5 * np.abs(target[None] - scenario_holdings).sum(axis=1)
+        gross = paths[:, day] @ target
+        wealth *= (1.0 - transaction_cost * turnover) * (1.0 + gross)
+        scenario_holdings = target[None] * (1.0 + paths[:, day])
+        scenario_holdings /= (1.0 + gross)[:, None]
+        turnover_by_day.append(turnover)
+    cumulative = wealth - 1.0
+    tail_count = max(1, math.ceil(alpha * len(cumulative)))
+    cvar = float(np.partition(cumulative, tail_count - 1)[:tail_count].mean())
+    expected = float(cumulative.mean())
+    return {
+        "expected_cumulative_return": expected,
+        "cvar": cvar,
+        "utility": expected + cvar_weight * cvar,
+        "mean_planned_turnover": float(np.stack(turnover_by_day, axis=1).mean()),
+    }
+
+
 def execute_first_target(
     holdings: np.ndarray,
     target: np.ndarray,

@@ -1,0 +1,5 @@
+left,right,days,days_different,fraction_different
+A: gate + CL-BC,B: gate + Rolling FM,252,88,0.3492063492063492
+B: gate + Rolling FM,C-pre: NFT + Gate B,252,36,0.14285714285714285
+C-pre: NFT + Gate B,C-post: NFT + Gate C,252,27,0.10714285714285714
+A: gate + CL-BC,C-post: NFT + Gate C,252,83,0.32936507936507936

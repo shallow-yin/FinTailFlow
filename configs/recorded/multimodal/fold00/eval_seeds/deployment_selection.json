@@ -1,0 +1,10 @@
+{
+  "variant": "B0:single-teacher-FM",
+  "execution": "random",
+  "validation_objective_mean": 0.10850905565010942,
+  "test_annualized_return_mean": 0.055276475501702185,
+  "test_sharpe_mean": 0.7940308152192477,
+  "test_cvar5_mean": -0.011082528863683792,
+  "test_maxdd_mean": 0.06922600618837227,
+  "note": "selection uses validation only; test is reported, not used"
+}

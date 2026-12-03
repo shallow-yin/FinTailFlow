@@ -1,0 +1,17 @@
+{
+  "fold": "fold00",
+  "device": "cuda",
+  "run_root": "artifacts/multimodal_teacher_v2",
+  "out": "artifacts/multimodal_teacher_v2/fold00/sft_eval_seeds",
+  "executions": "mean,random",
+  "k_candidates": 128,
+  "seed_count": 5,
+  "seeds": "",
+  "skip_baseline": true,
+  "save_daily": false,
+  "checkpoint": [
+    "sft-selected=artifacts/multimodal_teacher_v2/fold00/sft/selected.pt",
+    "sft-r2=artifacts/multimodal_teacher_v2/fold00/sft/r2.pt",
+    "sft-r3=artifacts/multimodal_teacher_v2/fold00/sft/r3.pt"
+  ]
+}
