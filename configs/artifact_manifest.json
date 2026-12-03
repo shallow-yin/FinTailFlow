@@ -99,12 +99,6 @@
       "sha256": "d33c88162c8a89d328e695510d245257a15ec371143f955a01334495150067ef"
     },
     {
-      "legacy_path": "artifacts/etf10_wf_00_conditional_rolling_tempmid_rl.log",
-      "path": "runs/cpre/fold00/etf10_wf_00_conditional_rolling_tempmid_rl.log",
-      "bytes": 2660,
-      "sha256": "3b991c1289c1c105cbcb130a3e4ed33f5a003df19a01affcb7585e9edc0caead"
-    },
-    {
       "legacy_path": "artifacts/etf10_wf_00_conditional_rolling_tempmid_training_history.csv",
       "path": "results/cpre/fold00/etf10_wf_00_conditional_rolling_tempmid_training_history.csv",
       "bytes": 4587,
@@ -669,30 +663,6 @@
       "sha256": "9cb306cafa012e4f5e0a446dc1da58c67c74affcabccd2f69e07af5f7244fc8a"
     },
     {
-      "legacy_path": "artifacts/multimodal_teacher_v2/fold00_eval_seeds.log",
-      "path": "runs/multimodal/fold00_eval_seeds.log",
-      "bytes": 3018,
-      "sha256": "ba12108e8d4fd24cf53748c4b757ea13b3da967d3f69ae5d7b773e86aadde927"
-    },
-    {
-      "legacy_path": "artifacts/multimodal_teacher_v2/fold00_run.log",
-      "path": "runs/multimodal/fold00_run.log",
-      "bytes": 23310,
-      "sha256": "9d673af84bcca44663e686981e4b6822b239cee94831b149fa08a23dfbe429cf"
-    },
-    {
-      "legacy_path": "artifacts/multimodal_teacher_v2/fold00_sft.log",
-      "path": "runs/multimodal/fold00_sft.log",
-      "bytes": 11438,
-      "sha256": "590b38b5d85ec16e427169df49cb14cd9dcc3c6949413d17fb108bf6cb33f05e"
-    },
-    {
-      "legacy_path": "artifacts/multimodal_teacher_v2/fold00_sft_eval_seeds.log",
-      "path": "runs/multimodal/fold00_sft_eval_seeds.log",
-      "bytes": 1833,
-      "sha256": "29921245b2699d4eb65a1efa61778b959c83d1fc7d626434d8f51b1090ab276e"
-    },
-    {
       "legacy_path": "data/etf10_daily_returns.csv",
       "path": "data/processed/etf10_daily_returns.csv",
       "bytes": 1072630,
@@ -711,12 +681,6 @@
       "sha256": "ef8d1617540ff042fad9803f0068093eb331efaa586373a31334fa25335bc7e7"
     },
     {
-      "legacy_path": "artifacts/multimodal_teacher_v2/fold00_reward_alignment.log",
-      "path": "runs/multimodal/fold00_reward_alignment.log",
-      "bytes": 4035,
-      "sha256": "e8d7383c9d78c75fe3d227fd21526327692d010d02c0bd00cbe4a63935a29fa0"
-    },
-    {
       "legacy_path": "artifacts/multimodal_teacher_v2/fold00/reward_alignment/reward_alignment_per_state.csv",
       "path": "results/multimodal/fold00/reward_alignment/reward_alignment_per_state.csv",
       "bytes": 5227,
@@ -730,5 +694,13 @@
     }
   ],
   "updated": "2026-12-04",
-  "scope": "Historical fold00 dependencies for multimodal v2 only; current nine-fold runs have their own manifests."
+  "scope": "Historical fold00 dependencies for multimodal v2 only; current nine-fold runs have their own manifests.",
+  "excluded_transient_logs": [
+    "runs/cpre/fold00/etf10_wf_00_conditional_rolling_tempmid_rl.log",
+    "runs/multimodal/fold00_eval_seeds.log",
+    "runs/multimodal/fold00_reward_alignment.log",
+    "runs/multimodal/fold00_run.log",
+    "runs/multimodal/fold00_sft.log",
+    "runs/multimodal/fold00_sft_eval_seeds.log"
+  ]
 }
