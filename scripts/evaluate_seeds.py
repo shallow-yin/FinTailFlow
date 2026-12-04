@@ -136,12 +136,20 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("run", type=Path)
     parser.add_argument("--data", type=Path, default=None)
-    parser.add_argument("--modes", default="single,mean128")
+    parser.add_argument("--modes", default="mean128")
+    parser.add_argument("--gate-mode", choices=("g1_state", "fixed_5d", "both"), default="both")
     parser.add_argument("--k", type=int, default=128)
     parser.add_argument("--seeds", default="0,1,2,3,4",
                         help="offsets added to the fold's base seed")
     parser.add_argument("--device", default="cuda")
+    parser.add_argument("--split", choices=["test", "validation"], default="test")
     parser.add_argument("--out", type=Path, default=None)
+    parser.add_argument("--gate-a", type=Path, default=None,
+                        help="Override Gate A checkpoint (diagnostics)")
+    parser.add_argument("--gate-b", type=Path, default=None,
+                        help="Override Gate B checkpoint (diagnostics)")
+    parser.add_argument("--gate-c", type=Path, default=None,
+                        help="Override Gate C checkpoint (diagnostics)")
     options = parser.parse_args()
 
     run = options.run.resolve()
@@ -154,24 +162,23 @@ def main():
     test_start, test_days = int(config["test_start"]), int(config["test_days"])
     if int(market["val_end"]) != test_start:
         raise ValueError("fold checkpoint test boundary mismatch")
-    paths = load_panel(run / "scenarios.npz", "test_paths", frame, market, test_start,
-                       test_days, 128)
-    realized = raw[test_start:test_start + test_days]
+    if options.split == "validation":
+        start = int(config.get("val_start", test_start - 252))
+        days = int(config.get("val_days", test_start - start))
+        panel_key = "all_paths"
+    else:
+        start, days, panel_key = test_start, test_days, "test_paths"
+    paths = load_panel(run / "scenarios.npz", panel_key, frame, market, start,
+                       days, 128)
+    realized = raw[start:start + days]
     feedback = risk_feedback(feedback_sequence(paths, realized), raw,
-                             np.arange(test_start, test_start + test_days))
+                             np.arange(start, start + days))
     covariance = causal_ewma_covariances(raw)
 
+    import g1_state
     saved = torch.load(run / "on_policy_bc.pt", map_location="cpu", weights_only=False)
-    _, clbc, _, _, _ = load_models(run / "on_policy_bc.pt", device)
-    fm = load_flow(saved, run / "conditional_fm_only.pt", device)
     nft = load_flow(saved, run / "conditional_nft.pt", device)
-    gates = {name: protocol.load_gate(run / f"conditional_gate_{name}_{suffix}.pt", device)
-             for name, suffix in (("A", "clbc"), ("B", "rolling"), ("C", "nft"))}
-    arms = (("A: gate + CL-BC", clbc, gates["A"]),
-            ("B: gate + Rolling FM", fm, gates["B"]),
-            ("C-pre: NFT + Gate B", nft, gates["B"]),
-            ("C-post: NFT + Gate C", nft, gates["C"]))
-
+    gate = g1_state.load(run / "conditional_G1_state.pt", device)
     settings = SimpleNamespace(**config)
     settings.cost = float(settings.transaction_cost_bps) / 10_000
     settings.conditional_sampling = True
@@ -180,31 +187,22 @@ def main():
     settings.risk_budget = .10
     settings.risk_weight = .10
     settings.cvar_alpha = .05
-
-    modes = [m.strip() for m in options.modes.split(",") if m.strip()]
-    seeds = [int(s) for s in options.seeds.split(",") if s.strip()]
-    base_seed = int(settings.seed)
+    settings.test_start, settings.test_days = start, days
+    seeds = [int(value) for value in options.seeds.split(",") if value.strip()]
+    gate_modes = ("g1_state", "fixed_5d") if options.gate_mode == "both" else (options.gate_mode,)
+    covariance = causal_ewma_covariances(raw)
     rows = []
-    for mode in modes:
-        for seed_offset in seeds:
-            settings.seed = base_seed + seed_offset
-            for label, policy, gate in arms:
-                if mode == "single":
-                    daily = protocol.evaluate_arm(policy, label, gate, paths, feedback,
-                                                  raw, covariance, settings, device)
-                elif mode == "mean128":
-                    daily = evaluate_mean(policy, label, gate, paths, feedback, raw,
-                                          covariance, settings, device, options.k)
-                else:
-                    raise ValueError(mode)
-                daily_df = daily if isinstance(daily, pd.DataFrame) else pd.DataFrame(daily)
-                if "bil_weight" in daily_df.columns and "bil" not in daily_df.columns:
-                    daily_df = daily_df.rename(columns={"bil_weight": "bil"})
-                perf = cf.performance(daily_df.to_dict("records"),
-                                      (paths, feedback, realized), settings)
-                rows.append(dict(fold=run.parent.name, run_id=run.name, arm=label,
-                                 mode=mode, seed_offset=seed_offset, seed=settings.seed,
-                                 **perf))
+    for seed_offset in seeds:
+        for gate_mode in gate_modes:
+            daily = pd.DataFrame(g1_state.replay(
+                nft, paths, feedback, raw, start, settings, device, protocol,
+                gate=gate if gate_mode == "g1_state" else None,
+                covariance=covariance, mode=gate_mode, seed_offset=seed_offset))
+            daily = daily.rename(columns={"bil_weight": "bil"})
+            perf = cf.performance(daily.to_dict("records"), (paths, feedback, realized), settings)
+            rows.append(dict(fold=run.parent.name, run_id=run.name, arm=gate_mode,
+                             mode="mean128", seed_offset=seed_offset,
+                             seed=settings.seed + seed_offset, **perf))
     frame_out = pd.DataFrame(rows)
     out = options.out or (run / "seed_comparison.csv")
     frame_out.to_csv(out, index=False)

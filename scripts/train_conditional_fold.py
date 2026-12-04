@@ -292,10 +292,13 @@ def collect_student(flow, gate, plan_encoder, market_encoder, mean, std,
         candidate = model_candidate(flow, paths[day, :args.proposal_scenarios], held,
                                     state, feedback[day], seed + index, args, device)
         age = state.age
-        if age == 0 or gate is None:
+        if age == 0:
             action_index = 2
             probabilities = np.zeros(3, dtype=np.float32)
             probabilities[2] = 1.0
+        elif gate is None:
+            action_index = 0  # fixed five-day collector permits natural drift
+            probabilities = np.array([1., 0., 0.], dtype=np.float32)
         else:
             action_index, probabilities = gate_decision(
                 gate, plan_encoder, market_encoder, mean, std, held, aligned, mask,
@@ -313,8 +316,9 @@ def collect_student(flow, gate, plan_encoder, market_encoder, mean, std,
                      aligned[:count], candidate[:count])
         utilities = np.array([action_utility(scoring, schedule, held, args.cost)
                               for schedule in schedules], dtype=np.float32)
-        features = gate_features(held, aligned, mask, feedback[day], paths[day],
+        features = (gate_features(held, aligned, mask, feedback[day], paths[day],
                                  int(age > 0), plan_encoder, market_encoder)
+                    if gate is not None else None)
         records.append({
             "index": index, "panel": paths[day, :args.proposal_scenarios].copy(),
             "holdings": held.copy(), "base": aligned.copy(), "mask": mask.copy(),
@@ -386,7 +390,7 @@ def update_flow_adapters(flow, records, optimizer, args, device, round_index):
 
 def stage2_train(flow, gate_modules, paths, feedback, realized, raw, moments, days,
                  args, device):
-    """Alternate: student rollout -> flow adapter FM -> gate CE+KL."""
+    """Train rolling adapters against states from one fixed collection policy."""
     gate, plan_encoder, market_encoder, mean, std = gate_modules
     for parameter in flow.parameters():
         parameter.requires_grad_(False)
@@ -400,21 +404,14 @@ def stage2_train(flow, gate_modules, paths, feedback, realized, raw, moments, da
     records = None
     for round_index in range(1, args.stage2_epochs + 1):
         records, _ = collect_student(
-            flow, gate, plan_encoder, market_encoder, mean, std, paths, feedback,
+            flow, None, plan_encoder, market_encoder, mean, std, paths, feedback,
             realized, raw, moments, days, args.seed, args, device)
         fm_loss = update_flow_adapters(flow, records, optimizer, args, device, round_index)
-        anchor = copy.deepcopy(gate).eval()
-        for parameter in anchor.parameters():
-            parameter.requires_grad_(False)
-        gate_records, _ = collect_student(
-            flow, anchor, plan_encoder, market_encoder, mean, std, paths, feedback,
-            realized, raw, moments, days, args.seed, args, device)
-        gate_stats = train_gate(gate, anchor, gate_records, mean, std, args, device)
         history.append({"stage": 2, "round": round_index, "fm_loss": fm_loss,
-                        **gate_stats, "states": len(records)})
+                        "states": len(records)})
         print(history[-1], flush=True)
     records, _ = collect_student(
-        flow, gate, plan_encoder, market_encoder, mean, std, paths, feedback,
+        flow, None, plan_encoder, market_encoder, mean, std, paths, feedback,
         realized, raw, moments, days, args.seed, args, device)
     return records, history, gate
 
@@ -456,8 +453,8 @@ def refresh_gate(flow, gate_modules, paths, feedback, realized, raw, moments,
 
 
 def reward_args(args, device, gate_modules=None):
-    if gate_modules is None:
-        raise ValueError("corrected NFT requires the fold-local frozen Gate B")
+    if gate_modules is not None:
+        raise ValueError("Stage 4 reward must be gate-free")
     return SimpleNamespace(
         latent_mode="plan", residual_flow_steps=args.flow_steps,
         proposal_scenarios=args.proposal_scenarios,
@@ -466,8 +463,8 @@ def reward_args(args, device, gate_modules=None):
         risk_weight=.1, branch_days=args.branch_days, gate_mode="none",
         gate_bootstrap_samples=256, gate_confidence=.95, seed=args.seed,
         nft_net_growth_weight=0., risk_budget=.1, net_excess_reward=True,
-        conditional_sampling=True, require_execution_gate=True,
-        execution_gate=gate_modules, gate_decision_fn=gate_decision,
+        conditional_sampling=True, require_execution_gate=False,
+        force_revise=True, execution_gate=None, gate_decision_fn=None,
     )
 
 
@@ -549,8 +546,9 @@ def score_new_plans(plans, noises, indices, holdings, bases, masks, continuation
 def stage4_train(flow, fm_state, records, paths, feedback, realized, args, device,
                  *, gate_modules=None, audit=None, direct_reference=False):
     if direct_reference:
-        raise ValueError("gate-free direct-reference branch is not part of corrected C-pre")
+        raise ValueError("direct-reference branch is not part of the main pipeline")
     reward_ns = reward_args(args, device, gate_modules)
+    assert reward_ns.execution_gate is None and reward_ns.conditional_sampling and reward_ns.force_revise
     if len(paths) != args.train_days or len(realized) != args.train_days:
         raise ValueError("NFT arrays must end exactly at the training boundary")
     credit_horizons = (5, 10, 20)
@@ -567,6 +565,7 @@ def stage4_train(flow, fm_state, records, paths, feedback, realized, args, devic
     selected = [birth[i] for i in choose]
     n = len(selected)
     indices = np.asarray([r["index"] - args.train_start for r in selected], dtype=np.int64)
+    assert np.all(indices + reward_ns.branch_days <= args.train_days)
     panel = torch.tensor(np.stack([r["panel"] for r in selected]), dtype=torch.float32, device=device)
     hold = torch.tensor(np.stack([r["holdings"] for r in selected]), dtype=torch.float32, device=device)
     base = torch.tensor(np.stack([r["base"] for r in selected]), dtype=torch.float32, device=device)
@@ -646,6 +645,13 @@ def stage4_train(flow, fm_state, records, paths, feedback, realized, args, devic
                 reward_holdings, reward_base, mask_full, feedback, realized, 0.,
                 reward_ns, device, candidate_noises=ref_noise.cpu().numpy())
         relative = rewards - reference_rewards[:, :1]
+        if getattr(args, "diagnostic_candidates", None) and iteration == 1:
+            np.savez(args.diagnostic_candidates, indices=indices,
+                     candidates=candidates.detach().cpu().numpy(),
+                     noise=noise.detach().cpu().numpy(), rewards=rewards,
+                     reference_rewards=reference_rewards, relative=relative,
+                     holdings=reward_holdings[indices], base=reward_base[indices],
+                     masks=mask_full[indices])
         probability = bc_relative_probability(relative, args.nft_bc_scale)
         gradient_audit = {} if audit is not None else None
         flat_condition = condition.repeat_interleave(args.nft_candidates, 0)
@@ -683,7 +689,8 @@ def stage4_train(flow, fm_state, records, paths, feedback, realized, args, devic
                     candidate_pair_l1=float((candidates[:, a, 0] - candidates[:, b, 0]).abs().sum(-1).mean()),
                     positive_mapping_fraction=float((probability > .5).mean()),
                     negative_mapping_fraction=float((probability < .5).mean()),
-                    continuation_uses_rolling=True, continuation_uses_gate_b=True)
+                    continuation_uses_rolling=bool(getattr(args, "reward_continuation", "conditional") == "conditional"),
+                    continuation_uses_gate_b=bool(getattr(args, "reward_gate", "gate") == "gate"))
             if direct_reference:
                 post_utilities = score(post, noise, continuation_snapshot, (horizon,))[..., 0]
                 post_advantage = post_utilities - reference_rewards
@@ -809,6 +816,10 @@ def main():
     parser.add_argument("--nft-bc-scale", type=float, default=.01)
     parser.add_argument("--transaction-cost-bps", type=float, default=10.)
     parser.add_argument("--seed", type=int, default=20261201)
+    parser.add_argument("--reward-continuation", choices=["conditional"], default="conditional")
+    parser.add_argument("--reward-gate", choices=["gate_free"], default="gate_free")
+    parser.add_argument("--diagnostic-candidates", default=None,
+                        help="Save iteration-1 stage-4 candidates/noises/rewards to this npz")
     args = parser.parse_args()
     if args.gate is not None:
         parser.error("cross-run Gate reuse is disabled; the Gate is fitted from this fold's training states")
@@ -880,242 +891,58 @@ def main():
     moments = risk_budget_moments(raw, .94)
     args.residual_flow_steps = args.flow_steps
     args.latent_mode = "plan"
-    # Initialize all Gate components locally. Bootstrap the feature scaler
-    # from causal CL-BC trajectories using the SAME 128-scenario feature panel,
-    # real lagged errors, disjoint 64/64 proposal/scoring slices and REVISE updates.
-    plan_encoder = PlanConditionEncoder(assets=ASSETS, horizon=HORIZON,
-                                        embedding_dim=32, hidden=64).to(device).eval()
-    market_encoder = MarketDeltaEncoder(input_dim=8, embedding_dim=32, hidden=64).to(device).eval()
-    for module in (plan_encoder, market_encoder):
-        module.requires_grad_(False)
-    bootstrap, _ = collect_student(
-        clbc, None, plan_encoder, market_encoder, None, None,
-        paths, feedback, realized, raw, moments, args.train_days,
-        args.seed, args, device)
-    features = np.stack([row["features"] for row in bootstrap])
-    mean = features.mean(0).astype(np.float32)
-    std = np.maximum(features.std(0), 1e-3).astype(np.float32)
-    local_gate = RollingGateHead(len(mean), hidden=128).to(device).eval()
-    initial_gate = (local_gate, plan_encoder, market_encoder, mean, std)
-    out_dir = Path(args.out_dir); out_dir.mkdir(parents=True, exist_ok=True)
-    args.gate = str(out_dir / f"{args.prefix}_gate_initial.pt")
-    torch.save(dict(gate=local_gate.state_dict(), plan_encoder=plan_encoder.state_dict(),
-                    market_encoder=market_encoder.state_dict(), feature_mean=mean, feature_std=std,
-                    train_start=train_start, train_end=val_start,
-                    proposal_scenarios=args.proposal_scenarios,
-                    scoring_scenarios=args.scoring_scenarios,
-                    feature_scenarios=args.proposal_scenarios + args.scoring_scenarios,
-                    protocol_version=args.protocol_version, seed=args.seed), args.gate)
-    del bootstrap, features
-
-    if args.smoke:
-        probe, _ = collect_student(
-            flow, initial_gate[0], plan_encoder, market_encoder, mean, std,
-            paths, feedback, realized, raw, moments, args.train_days,
-            args.seed, args, device)
-        if not any(int(r["mask"].sum()) < HORIZON for r in probe):
-            raise AssertionError("no partial remaining-plan masks were collected")
-        first = probe[1]
-        teacher = risk_budget_target(
-            raw[:first["index"]], first["holdings"], decay=.94, risk_budget=.1,
-            max_weight=.3, bil_cap=.2, bil_index=ETF10.index("BIL"), cost=args.cost,
-            moments=(moments[0][first["index"]], moments[1][first["index"]]))
-        if not np.allclose(teacher, first["target"][0], atol=1e-6):
-            raise AssertionError("teacher target is not recomputed from the current state")
-
-    # Arm A: baseline gate on CL-BC's own closed-loop states.
-    gate_A = copy.deepcopy(initial_gate[0]).eval()
-    a_modules = (gate_A, plan_encoder, market_encoder, mean, std)
-    a_history, gate_A = gate_only_train(
-        clbc, a_modules, paths, feedback, realized, raw, moments, args.train_days,
+    # A fixed five-day collection policy supplies drifted HOLD states to Stage B.
+    collector = (None, None, None, None, None)
+    records, stage2_history, _ = stage2_train(
+        flow, collector, paths, feedback, realized, raw, moments, args.train_days,
         args, device)
-    gate_A.eval()
-    if args.smoke:
-        changed = any(not torch.equal(initial_gate[0].state_dict()[key],
-                                      gate_A.state_dict()[key])
-                      for key in gate_A.state_dict())
-        if not changed:
-            raise AssertionError("arm A gate did not update")
-
-    # Arm B: alternating student rollout -> FM adapter -> gate CE+KL.
-    gate_B = copy.deepcopy(gate_A).eval()
-    b_modules = (gate_B, plan_encoder, market_encoder, mean, std)
-    records, stage2_history, gate_B = stage2_train(
-        flow, b_modules, paths, feedback, realized, raw, moments, args.train_days,
-        args, device)
+    if not any(r["age"] > 0 and r["action"] == "HOLD" for r in records):
+        raise AssertionError("Stage B did not collect naturally drifted holdings")
     fm_state = copy.deepcopy(flow.state_dict())
-    gate_B_frozen = copy.deepcopy(gate_B).eval()
-    for parameter in gate_B_frozen.parameters():
-        parameter.requires_grad_(False)
-
-    # Arm C: NFT with B's gate frozen, then one gate refresh on NFT states.
     flow, stage4_history, reward_table = stage4_train(
-        flow, fm_state, records, paths, feedback, realized, args, device,
-        gate_modules=(gate_B_frozen, plan_encoder, market_encoder, mean, std))
+        flow, fm_state, records, paths, feedback, realized, args, device)
     flow.eval()
-    gate_C = copy.deepcopy(gate_B_frozen).eval()
-    c_modules = (gate_C, plan_encoder, market_encoder, mean, std)
-    c_gate_stats, _ = refresh_gate(
-        flow, c_modules, paths, feedback, realized, raw, moments, args.train_days,
-        args, device)
-    gate_C.eval()
-    if args.smoke:
-        changed = any(not torch.equal(gate_B_frozen.state_dict()[key],
-                                      gate_C.state_dict()[key])
-                      for key in gate_C.state_dict())
-        if not changed:
-            raise AssertionError("arm C gate refresh did not update")
-
+    import g1_state
+    train_samples = g1_state.replay(flow, paths, feedback, raw, train_start, args,
+                                    device, __import__(__name__), collect=True)
+    validation_samples = g1_state.replay(flow, val_paths, val_feedback, raw, val_start,
+                                         args, device, __import__(__name__), collect=True)
+    fitted, g1_history = g1_state.fit(train_samples, validation_samples, device,
+                                       args.seed, epochs=2 if args.smoke else 80)
     out_dir = Path(args.out_dir); out_dir.mkdir(parents=True, exist_ok=True)
     fm_path = out_dir / f"{args.prefix}_fm_only.pt"
     nft_path = out_dir / f"{args.prefix}_nft.pt"
-    gate_a_path = out_dir / f"{args.prefix}_gate_A_clbc.pt"
-    gate_b_path = out_dir / f"{args.prefix}_gate_B_rolling.pt"
-    gate_c_path = out_dir / f"{args.prefix}_gate_C_nft.pt"
-    if fm_path.resolve() == nft_path.resolve():
-        raise ValueError("FM-only and NFT checkpoints must differ")
-
-    def gate_payload(gate, protocol):
-        return {"gate": gate.state_dict(),
-                "plan_encoder": plan_encoder.state_dict(),
-                "market_encoder": market_encoder.state_dict(),
-                "feature_mean": mean, "feature_std": std,
-                "protocol": protocol, "protocol_version": args.protocol_version,
-                "train_start": train_start, "train_end": val_start,
-                "proposal_scenarios": args.proposal_scenarios,
-                "scoring_scenarios": args.scoring_scenarios,
-                "feature_scenarios": args.proposal_scenarios + args.scoring_scenarios,
-                "train_days": args.train_days,
-                "seed": args.seed}
-
-    torch.save(gate_payload(gate_A, "fold_independent_gate_A_clbc_states"), gate_a_path)
-    torch.save(gate_payload(gate_B, "fold_independent_gate_B_alternating"), gate_b_path)
-    torch.save(gate_payload(gate_C, "fold_independent_gate_C_nft_refreshed"), gate_c_path)
+    g1_path = out_dir / f"{args.prefix}_G1_state.pt"
     torch.save({"flow": fm_state, "base_controller": args.controller,
-                "gate": gate_B.state_dict(), "gate_a_history": a_history,
                 "stage2_history": stage2_history,
-                "protocol": "fold_independent_conditional_rolling_fm_only",
-                "smoke": args.smoke}, fm_path)
+                "protocol": "conditional_rolling_adapter_only", "smoke": args.smoke}, fm_path)
     torch.save({"flow": flow.state_dict(), "base_controller": args.controller,
-                "gate": gate_B_frozen.state_dict(), "gate_role": "B",
-                "gate_checkpoint": str(gate_b_path), "stage2_history": stage2_history,
-                "stage4_history": stage4_history, "gate_c_refresh": c_gate_stats,
-                "protocol": "fold_independent_conditional_rolling_fm_20d_nft",
-                "smoke": args.smoke}, nft_path)
-    pd.DataFrame([*a_history, *stage2_history,
-                  {"stage": "C_gate_refresh", **c_gate_stats}]).to_csv(
+                "stage2_history": stage2_history, "stage4_history": stage4_history,
+                "protocol": "gate_free_conditional_NFT", "smoke": args.smoke}, nft_path)
+    torch.save(g1_state.payload(fitted), g1_path)
+    pd.DataFrame(stage2_history + stage4_history).to_csv(
         out_dir / f"{args.prefix}_training_history.csv", index=False)
+    pd.DataFrame(g1_history).to_csv(out_dir / f"{args.prefix}_G1_state_history.csv", index=False)
     reward_table.to_csv(out_dir / f"{args.prefix}_candidate_rewards.csv", index=False)
-    reward_summary = reward_table.groupby("iteration").agg(
-        candidates=("reward", "size"), reward_mean=("reward", "mean"),
-        reward_std=("reward", "std"), reward_min=("reward", "min"),
-        reward_max=("reward", "max"), positive_fraction=("reward", lambda x: float((x > 0).mean())),
-        relative_mean=("relative", "mean"), relative_std=("relative", "std"),
-    ).reset_index()
-    reward_summary.to_csv(out_dir / f"{args.prefix}_candidate_reward_summary.csv", index=False)
-
-    fm_flow = ConditionalDirectAssetTokenFlow(
-        assets=ASSETS, horizon=HORIZON, hidden=saved["hidden"],
-        embedding_dim=saved["embedding_dim"], risk_features=True,
-        market_delta_dim=8).to(device)
-    fm_flow.load_state_dict(fm_state); fm_flow.eval()
-    nft_flow = ConditionalDirectAssetTokenFlow(
-        assets=ASSETS, horizon=HORIZON, hidden=saved["hidden"],
-        embedding_dim=saved["embedding_dim"], risk_features=True,
-        market_delta_dim=8).to(device)
-    nft_flow.load_state_dict(torch.load(nft_path, map_location="cpu",
-                                        weights_only=False)["flow"]); nft_flow.eval()
-
-    daily = pd.concat([
-        evaluate_arm(clbc, "A: gate + CL-BC",
-                     (gate_A, plan_encoder, market_encoder, mean, std),
-                     test_paths, test_feedback, raw, covariances, args, device),
-        evaluate_arm(fm_flow, "B: gate + Rolling FM",
-                     (gate_B, plan_encoder, market_encoder, mean, std),
-                     test_paths, test_feedback, raw, covariances, args, device),
-        evaluate_arm(nft_flow, "C-pre: NFT + Gate B",
-                     (gate_B_frozen, plan_encoder, market_encoder, mean, std),
-                     test_paths, test_feedback, raw, covariances, args, device),
-        evaluate_arm(nft_flow, "C-post: NFT + Gate C",
-                     (gate_C, plan_encoder, market_encoder, mean, std),
-                     test_paths, test_feedback, raw, covariances, args, device),
-    ], ignore_index=True)
+    args.residual_flow_steps = args.flow_steps
+    daily = pd.concat([pd.DataFrame(g1_state.replay(
+        flow, test_paths, test_feedback, raw, test_start, args, device,
+        __import__(__name__), gate=fitted if mode == "g1_state" else None,
+        covariance=covariances, mode=mode)) for mode in ("g1_state", "fixed_5d")],
+        ignore_index=True)
     daily.to_csv(out_dir / f"{args.prefix}_eval.csv", index=False)
     summary = summarize_returns(daily.to_dict("records"), .05)
-    extra = daily.groupby("method", sort=False).agg(
-        average_ex_ante_volatility=("ex_ante_volatility", "mean"),
-        weight_cap_violation_rate=("weight_cap_violation", "mean"),
-        risk_budget_violation_rate=("risk_budget_violation", "mean"),
-        average_max_weight=("max_weight", "mean"),
-        average_bil_weight=("bil_weight", "mean"),
-        hold_rate=("action", lambda x: float((x == "HOLD").mean())),
-        keep_rate=("action", lambda x: float((x == "KEEP").mean())),
-        revise_rate=("action", lambda x: float((x == "REVISE").mean())),
-    ).reset_index()
-    summary = summary.merge(extra, on="method")
     summary.to_csv(out_dir / f"{args.prefix}_eval_summary.csv", index=False)
-    rates = daily.groupby("method").action.value_counts(normalize=True).unstack(
-        fill_value=0.0).reindex(columns=["HOLD", "KEEP", "REVISE"], fill_value=0.0)
-    rates.to_csv(out_dir / f"{args.prefix}_gate_action_rates.csv")
-    pivot = daily.pivot(index="date", columns="method", values="action")
-    pairs = [
-        ("A: gate + CL-BC", "B: gate + Rolling FM"),
-        ("B: gate + Rolling FM", "C-pre: NFT + Gate B"),
-        ("C-pre: NFT + Gate B", "C-post: NFT + Gate C"),
-        ("A: gate + CL-BC", "C-post: NFT + Gate C"),
-    ]
-    action_differences = pd.DataFrame([{
-        "left": left, "right": right,
-        "days": int(pivot[left].notna().sum()),
-        "days_different": int((pivot[left] != pivot[right]).sum()),
-        "fraction_different": float((pivot[left] != pivot[right]).mean()),
-    } for left, right in pairs])
-    action_differences.to_csv(
-        out_dir / f"{args.prefix}_gate_action_differences.csv", index=False)
-    temperature = float(args.gate_label_temperature)
-    validation_rows = []
-    for method, policy, gate in (
-            ("A: gate + CL-BC", clbc, gate_A),
-            ("B: gate + Rolling FM", fm_flow, gate_B),
-            ("C-pre: NFT + Gate B", nft_flow, gate_B_frozen),
-            ("C-post: NFT + Gate C", nft_flow, gate_C)):
-        validation_records, _ = collect_student(
-            policy, gate, plan_encoder, market_encoder, mean, std, val_paths,
-            val_feedback, val_realized, raw, moments, val_days, args.seed, args,
-            device, start_index=val_start)
-        validation_rows.append({
-            "method": method,
-            **validation_gate_metrics(gate, validation_records, mean, std,
-                                      temperature, device),
-        })
-    validation = pd.DataFrame(validation_rows)
-    validation.to_csv(out_dir / f"{args.prefix}_gate_validation_metrics.csv", index=False)
-    collapsed = bool(rates.max(axis=1).max() >= .999)
     (out_dir / f"{args.prefix}_config.json").write_text(json.dumps({
         **vars(args), "fm_checkpoint": str(fm_path), "nft_checkpoint": str(nft_path),
-        "gate_checkpoints": {"A": str(gate_a_path), "B": str(gate_b_path),
-                             "C": str(gate_c_path)},
-        "gate_checkpoint": args.gate, "controller": args.controller,
-        "protocol": "A=retrained gate+CL-BC, B=alternating gate+Rolling FM, "
-                    "C=NFT with B gate frozen then one gate refresh",
-        "gate_training": "soft cross-entropy + KL anchor to the round-start gate; "
-                         "A on CL-BC states, B alternating, C refreshed after NFT",
-        "gate_collapsed": collapsed,
-        "gate_validation": validation.to_dict("records"),
-        "market_flow": f"fold-local frozen panels; {args.proposal_scenarios} proposal / {args.scoring_scenarios} scoring",
-        "execution": "raw target, 10 bps one-sided turnover, daily drift, no cap projection",
-        "stage2_states": "student closed-loop rollouts with REVISE plan updates",
-        "stage2_teacher": "risk_budget_target recomputed from current holdings",
-        "stage4_reward": "conditional candidate_rewards, frozen Gate B continuation, train-only branches, net excess",
-        "candidate_rewards": f"{args.prefix}_candidate_rewards.csv",
+        "gate_checkpoint": str(g1_path), "gate_mode": "g1_state",
+        "execution_selector": "Mean128", "fixed_5d_action": "HOLD",
+        "protocol": "CL-BC -> rolling adapter -> gate-free conditional NFT -> G1_state",
+        "stage4_reward": "20-day gate-free conditional forced-REVISE rollout",
+        "g1_train_age_zero_fraction": 0., "g1_validation_age_zero_fraction": 0.,
+        "g1_train_samples": len(train_samples), "g1_validation_samples": len(validation_samples),
     }, indent=2, default=str) + "\n")
     print(summary.to_string(index=False), flush=True)
-    print(rates.round(4).to_string(), flush=True)
-    print(action_differences.to_string(index=False), flush=True)
-    print(validation.round(6).to_string(index=False), flush=True)
-    if collapsed:
-        print("WARNING: a gate collapsed to one action", flush=True)
-    print(reward_summary.to_string(index=False), flush=True)
 
 
 if __name__ == "__main__":

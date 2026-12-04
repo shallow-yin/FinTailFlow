@@ -53,20 +53,17 @@ def main() -> None:
         return model.eval()
     fm = flow(run / "conditional_fm_only.pt")
     nft = flow(run / "conditional_nft.pt")
-    gates = {name: protocol.load_gate(run / f"conditional_gate_{name}_{suffix}.pt", device)
-             for name, suffix in (("A", "clbc"), ("B", "rolling"), ("C", "nft"))}
+    import g1_state
+    gate = g1_state.load(run / "conditional_G1_state.pt", device)
     settings = SimpleNamespace(**config)
     settings.cost = float(settings.transaction_cost_bps) / 10_000
     settings.conditional_sampling = True
     settings.residual_flow_steps = settings.flow_steps
     settings.latent_mode = "plan"
-    arms = ((clbc, "A: gate + CL-BC", gates["A"]),
-            (fm, "B: gate + Rolling FM", gates["B"]),
-            (nft, "C-pre: NFT + Gate B", gates["B"]),
-            (nft, "C-post: NFT + Gate C", gates["C"]))
-    daily = pd.concat([protocol.evaluate_arm(model, label, gate, paths, feedback,
-                                             raw, covariance, settings, device)
-                       for model, label, gate in arms], ignore_index=True)
+    daily = pd.concat([pd.DataFrame(g1_state.replay(
+        nft, paths, feedback, raw, test_start, settings, device, protocol,
+        gate=gate if mode == "g1_state" else None, covariance=covariance, mode=mode))
+        for mode in ("g1_state", "fixed_5d")], ignore_index=True)
     expected = set(frame.date.iloc[test_start:test_start + test_days].dt.date)
     if len(expected) != test_days or any(set(group.date) != expected
                                          for _, group in daily.groupby("method")):
@@ -80,7 +77,7 @@ def main() -> None:
         if not np.allclose(daily[column], reference[column], rtol=1e-5, atol=1e-7):
             raise AssertionError(f"independent replay {column} differs")
     daily.to_csv(run / "independent_replay_eval.csv", index=False)
-    print(f"verified {test_days} dates x {len(arms)} arms from fold-local checkpoints")
+    print(f"verified {test_days} dates x 2 Mean128 policies from fold-local checkpoints")
 
 
 if __name__ == "__main__":

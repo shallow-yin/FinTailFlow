@@ -415,6 +415,8 @@ def rollout_branch(
                         *args.execution_gate, held, aligned, mask,
                         feedback[index], paths[index], int(state.age > 0), device)
                     action = ("HOLD", "KEEP", "REVISE")[decision]
+            elif getattr(args, "force_revise", False):
+                action = "REVISE"
             elif getattr(args, "require_execution_gate", False):
                 raise ValueError("corrected NFT continuation requires this fold's Gate B")
             else:
