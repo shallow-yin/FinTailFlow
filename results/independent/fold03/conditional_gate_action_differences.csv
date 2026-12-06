@@ -1,5 +1,0 @@
-left,right,days,days_different,fraction_different
-A: gate + CL-BC,B: gate + Rolling FM,252,14,0.05555555555555555
-B: gate + Rolling FM,C-pre: NFT + Gate B,252,10,0.03968253968253968
-C-pre: NFT + Gate B,C-post: NFT + Gate C,252,12,0.047619047619047616
-A: gate + CL-BC,C-post: NFT + Gate C,252,13,0.051587301587301584

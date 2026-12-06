@@ -1,0 +1,1013 @@
+{
+  "version": "v0.2.0",
+  "source_commit": "736f46d",
+  "execution": "Mean128",
+  "model": "C-pre: NFT + Gate B",
+  "aggregation": "Mean across five sampling seeds per fold, then arithmetic mean across nine folds",
+  "folds": [
+    {
+      "fold": 0,
+      "run_id": "20261203T110944Z-5ebd6d0d",
+      "test": {
+        "start": 2328,
+        "end_exclusive": 2580,
+        "first_date": "2016-08-30",
+        "last_date": "2017-08-29"
+      },
+      "data_sha256": "02ab4a6093a1cdddb497edf870cf871738a51b06fc726376ae3ff2d63fdf0f8e",
+      "source_sha256": {
+        "src/fintailflow/training.py": "8f0bdb23e6402500f4ea6ba1559e1f200ed59c42d6cf6ad7bbb8107db5590cdf",
+        "src/fintailflow/__init__.py": "a44c59d8045118d670db339d00ed2535756c6032affe8b0925a2e07cc075b96f",
+        "src/fintailflow/conditional_training.py": "c0407e56e7c84e3877ed4274950ace2889a1b9e24b2b683e430eea4c728274d6",
+        "src/fintailflow/experiments/closed_loop_residual_nft.py": "511bec9657e50c50cb43cbefd18f4e80a252a4327bf429d0f1cfa96eb8ffa4d5",
+        "src/fintailflow/experiments/bc_constraints.py": "3982347ee6b1d67ffc7cf62dc399b83a6e491d78776b9e505f90f57676cbe4a0",
+        "src/fintailflow/experiments/train_on_policy_bc.py": "f3dd99a6aa39e4894e77167c730e24eb39ef259c07909b931ebe645c52f9ce22",
+        "src/fintailflow/experiments/scenario_alignment.py": "be85a93696eeef354c9d5cde1ad36917515fa0bd7741deb909742d43ba0f61ee",
+        "src/fintailflow/experiments/trajectory_policy_compare.py": "b48b71c43192fa8059a3de6934cd1487a8d7ad7d65b168525f31cd172dabdf85",
+        "src/fintailflow/experiments/multimodal_execution.py": "ee924990cd0f235f703b8a8ccf79cdd14dabfc9d7ed3c92076998a8f968f26e7",
+        "src/fintailflow/experiments/__init__.py": "6cb4491445a319ab026d956493fd1ffd7ff4e6efd41324b022f7f6d5d8ef3dc9",
+        "src/fintailflow/experiments/closed_loop.py": "6f390d3e1059d3cef90d9e987a6de6646a5174dcf2cf6479d78f895f252debd0",
+        "src/fintailflow/experiments/multimodal_diagnostics.py": "1d0e9b4de2ccda3e672c5b327827907b0cb4b349b603c22cc2f6289d7a5f3b48",
+        "src/fintailflow/experiments/closed_loop_evaluate.py": "8f640032af538b72f933517c891c219b4935e3a274579b6be732bca0016445cb",
+        "src/fintailflow/experiments/metatrader_robust.py": "05337c2a2ddb07e2a47f1ec215a7f0860275d1927f87e4a3e04752f0fd7041b7",
+        "src/fintailflow/experiments/risk_state.py": "485c132c42f4ce2d5b7f92e498088ed550cd2409761d2e010c52ecf4bcae1e91",
+        "src/fintailflow/experiments/generate_etf_scenarios.py": "70b0ff157d8351bdd819637a0d698b666e7f1514d85367be00e9b9684b4cac2f",
+        "src/fintailflow/experiments/rolling.py": "a850d86a0117d3603246b4657f028156d9ff5bc981663d238186fc7279fc9185",
+        "src/fintailflow/experiments/trajectory_state_aligned_ablation.py": "0933839dd2f59c8b087be86065d7e92eb4616761a9f3d36fd18bb0c808788c67",
+        "src/fintailflow/experiments/ewma_teacher.py": "9d5122fc7fab04a740f669566c7680070dc19114dcb367bc4ab93291dc6fd725",
+        "src/fintailflow/experiments/policy_compare.py": "5e160507365435fdf7336a285a2fa53d1e0abe667987028446e9035eac767d23",
+        "src/fintailflow/experiments/asset_subset_teacher.py": "58c1cfe16aa7d452e3a986d5dd7d93b0a9b45cc48bd73ad2a572a80ba2ea1bbf",
+        "src/fintailflow/experiments/trajectory.py": "509d7fa70956f3c37b29057f4e92ae2577f5d009a5d315a9d042976426941ff6",
+        "src/fintailflow/config/__init__.py": "bfa273a32824e9ddc672d6432188714d7effdceb5055430252ac868dda3725b9",
+        "src/fintailflow/config/settings.py": "f6669649c289193e56195e2c7c815faa23d6bcc10d7215934a513536bf9c6d15",
+        "src/fintailflow/models/residual_flow.py": "2fc9ccf04822abaefd6925b8fd84532b8a22cc0bfc69f66239f666942c4a0144",
+        "src/fintailflow/models/trajectory_policy.py": "4cd36d1e4367060e8ba2329b36a92a27c49c8d3624f5b38b63f4a10b2a9c2600",
+        "src/fintailflow/models/mode_gate.py": "d30de3f3105ae377f03f3c5353f119bad3b6323288cf4901b94355b9ae14b54a",
+        "src/fintailflow/models/conditional_rolling.py": "ae487a06e12d17131fbec5cc0d66a306916f20c9af7a5241f1ad9fe61fe55bd5",
+        "src/fintailflow/models/__init__.py": "3491e963aad8f716402688197bb26859f95f6d0b31a31bd7c057613fdf316472",
+        "src/fintailflow/models/asset_token_residual_flow.py": "9578d0d733947bb6c3a9bcce0c50f8e83b216cc99f9b9ca9b9af6e958b5bb0e4",
+        "src/fintailflow/models/policy_flow.py": "0d587422351d4f85bc191241b2b85718a9bd7bab513f32ff0331877f4738ee63",
+        "src/fintailflow/models/conditional_flow.py": "3d4fb3839990af4055509ec23ba9f93a2f132dd53aa2cfd92e4f2fdaee5b0b30",
+        "src/fintailflow/data/__init__.py": "dd2e9d7162fb67fc9995af6ca45933f604653e6aeed5ab78cff390adb157c8b3",
+        "src/fintailflow/data/ff10.py": "1f4574901f16fb51bc2a62a8e37bc503e811573d11ff601496d0b16bfb1616f7",
+        "scripts/run_conditional_rolling_strict.py": "2c9c3e9b54ce1e0af75f2c9506cd2a98aea49dfe7989513c889af8ed022eba40",
+        "scripts/train_fold.py": "f3591d5adac43828a2e98073262fc7f7798e4362c47bcc10f574814ab49c534b",
+        "scripts/run_counterfactual_nft.py": "c8e5ee912c99f14e6d6aa2587c12f361e68cbba1b93eb942bf3eff6cf6daf299",
+        "scripts/evaluate_multimodal_seeds.py": "4b34f784553e846a2eb46c7965da12e3791bf7b1c350b092d197531db18622cb",
+        "scripts/evaluate_fold.py": "faa1e18f8056884285d12ac7b8bf68e306263c8433792f4d6e74aef7b58bf4a9",
+        "scripts/diagnose_conditioning.py": "8d18fa06e9dbcc5c59b39c74f66d433c6d8e344bc31dac66df27495f95a284fd",
+        "scripts/train_clbc_gate_fold0.py": "d070527fe154a7961621c18de66301947d366adf18135b3d6366487db65d14a4",
+        "scripts/run_multimodal_sft.py": "9ba33f120ebb1e9d004aa9734181a9a651623bef702991621429e4660002e33d",
+        "scripts/diagnose_mode_probabilities.py": "e2f878acdf40bf9f4ebdb4bc8a7eecc8605d941e8d9b3d831fc9208d67653b1e",
+        "scripts/diagnose_sft_weights.py": "5393585d6ab646cfe8afa01f53043f4e4896839e95e4c32dcac3a4792604192d",
+        "scripts/train_conditional_fold.py": "2afeaf1c625a0b4895dfd91dcffbe12c6f5fcbab806ed281447bf5fe56ac8ad7",
+        "scripts/run_cpre_continue.py": "fac657a72d245983a98fa3c0c794373d39fd4d7ccb59b0adf6183f96c072ed86",
+        "scripts/diagnose_reward_alignment.py": "025adea611b45759659d2780dce8596a7935c35cede86295ed5ee5269b45d510",
+        "scripts/run_cpre_multimodal.py": "bd6855830d56441194ff01136938f40f7a5d24b6aa9152918ac317c5e5c86a87",
+        "scripts/run_multimodal_diagnostics.py": "ab8e4bd3ebef8b788cc8f143f1904e8050a2a569ebf8851cbcd1f9d6fd9ca366",
+        "scripts/manage_artifacts.py": "974cb7bd8a3494366233bb4fa97336c89ea3f07814905b3922cad7f3e56f6bf1"
+      },
+      "runtime": {
+        "python": "3.10.20 (main, Jun 11 2026, 15:17:37) [GCC 14.3.0]",
+        "torch": "2.7.1+cu128",
+        "torch_cuda": "12.8",
+        "cudnn": 90701,
+        "deterministic_algorithms": true,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+      },
+      "result_sha256": {
+        "sampling_seeds/seed_comparison.csv": "ece230a835455dd3937265f72329e69271f6dbcb68f5ea072b3d67e173d76c47",
+        "baseline_eval_summary.csv": "bc4a943665f618ea0e6a6abdc4a52d10c1766985f5ab4ccd56e2a51153b5efbc"
+      },
+      "stage_status": [
+        {
+          "name": "market",
+          "status": "complete"
+        },
+        {
+          "name": "scenarios",
+          "status": "complete"
+        },
+        {
+          "name": "teacher",
+          "status": "complete"
+        },
+        {
+          "name": "direct_v3_bc",
+          "status": "complete"
+        },
+        {
+          "name": "on_policy_bc",
+          "status": "complete"
+        },
+        {
+          "name": "conditional",
+          "status": "complete"
+        },
+        {
+          "name": "independent_replay",
+          "status": "complete"
+        },
+        {
+          "name": "baseline",
+          "status": "complete"
+        }
+      ]
+    },
+    {
+      "fold": 1,
+      "run_id": "20261203T122541Z-7cce2e50",
+      "test": {
+        "start": 2580,
+        "end_exclusive": 2832,
+        "first_date": "2017-08-30",
+        "last_date": "2018-08-29"
+      },
+      "data_sha256": "02ab4a6093a1cdddb497edf870cf871738a51b06fc726376ae3ff2d63fdf0f8e",
+      "source_sha256": {
+        "src/fintailflow/training.py": "8f0bdb23e6402500f4ea6ba1559e1f200ed59c42d6cf6ad7bbb8107db5590cdf",
+        "src/fintailflow/__init__.py": "a44c59d8045118d670db339d00ed2535756c6032affe8b0925a2e07cc075b96f",
+        "src/fintailflow/conditional_training.py": "c0407e56e7c84e3877ed4274950ace2889a1b9e24b2b683e430eea4c728274d6",
+        "src/fintailflow/experiments/closed_loop_residual_nft.py": "511bec9657e50c50cb43cbefd18f4e80a252a4327bf429d0f1cfa96eb8ffa4d5",
+        "src/fintailflow/experiments/bc_constraints.py": "3982347ee6b1d67ffc7cf62dc399b83a6e491d78776b9e505f90f57676cbe4a0",
+        "src/fintailflow/experiments/train_on_policy_bc.py": "f3dd99a6aa39e4894e77167c730e24eb39ef259c07909b931ebe645c52f9ce22",
+        "src/fintailflow/experiments/scenario_alignment.py": "be85a93696eeef354c9d5cde1ad36917515fa0bd7741deb909742d43ba0f61ee",
+        "src/fintailflow/experiments/trajectory_policy_compare.py": "b48b71c43192fa8059a3de6934cd1487a8d7ad7d65b168525f31cd172dabdf85",
+        "src/fintailflow/experiments/multimodal_execution.py": "ee924990cd0f235f703b8a8ccf79cdd14dabfc9d7ed3c92076998a8f968f26e7",
+        "src/fintailflow/experiments/__init__.py": "6cb4491445a319ab026d956493fd1ffd7ff4e6efd41324b022f7f6d5d8ef3dc9",
+        "src/fintailflow/experiments/closed_loop.py": "6f390d3e1059d3cef90d9e987a6de6646a5174dcf2cf6479d78f895f252debd0",
+        "src/fintailflow/experiments/multimodal_diagnostics.py": "1d0e9b4de2ccda3e672c5b327827907b0cb4b349b603c22cc2f6289d7a5f3b48",
+        "src/fintailflow/experiments/closed_loop_evaluate.py": "8f640032af538b72f933517c891c219b4935e3a274579b6be732bca0016445cb",
+        "src/fintailflow/experiments/metatrader_robust.py": "05337c2a2ddb07e2a47f1ec215a7f0860275d1927f87e4a3e04752f0fd7041b7",
+        "src/fintailflow/experiments/risk_state.py": "485c132c42f4ce2d5b7f92e498088ed550cd2409761d2e010c52ecf4bcae1e91",
+        "src/fintailflow/experiments/generate_etf_scenarios.py": "70b0ff157d8351bdd819637a0d698b666e7f1514d85367be00e9b9684b4cac2f",
+        "src/fintailflow/experiments/rolling.py": "a850d86a0117d3603246b4657f028156d9ff5bc981663d238186fc7279fc9185",
+        "src/fintailflow/experiments/trajectory_state_aligned_ablation.py": "0933839dd2f59c8b087be86065d7e92eb4616761a9f3d36fd18bb0c808788c67",
+        "src/fintailflow/experiments/ewma_teacher.py": "9d5122fc7fab04a740f669566c7680070dc19114dcb367bc4ab93291dc6fd725",
+        "src/fintailflow/experiments/policy_compare.py": "5e160507365435fdf7336a285a2fa53d1e0abe667987028446e9035eac767d23",
+        "src/fintailflow/experiments/asset_subset_teacher.py": "58c1cfe16aa7d452e3a986d5dd7d93b0a9b45cc48bd73ad2a572a80ba2ea1bbf",
+        "src/fintailflow/experiments/trajectory.py": "509d7fa70956f3c37b29057f4e92ae2577f5d009a5d315a9d042976426941ff6",
+        "src/fintailflow/config/__init__.py": "bfa273a32824e9ddc672d6432188714d7effdceb5055430252ac868dda3725b9",
+        "src/fintailflow/config/settings.py": "f6669649c289193e56195e2c7c815faa23d6bcc10d7215934a513536bf9c6d15",
+        "src/fintailflow/models/residual_flow.py": "2fc9ccf04822abaefd6925b8fd84532b8a22cc0bfc69f66239f666942c4a0144",
+        "src/fintailflow/models/trajectory_policy.py": "4cd36d1e4367060e8ba2329b36a92a27c49c8d3624f5b38b63f4a10b2a9c2600",
+        "src/fintailflow/models/mode_gate.py": "d30de3f3105ae377f03f3c5353f119bad3b6323288cf4901b94355b9ae14b54a",
+        "src/fintailflow/models/conditional_rolling.py": "ae487a06e12d17131fbec5cc0d66a306916f20c9af7a5241f1ad9fe61fe55bd5",
+        "src/fintailflow/models/__init__.py": "3491e963aad8f716402688197bb26859f95f6d0b31a31bd7c057613fdf316472",
+        "src/fintailflow/models/asset_token_residual_flow.py": "9578d0d733947bb6c3a9bcce0c50f8e83b216cc99f9b9ca9b9af6e958b5bb0e4",
+        "src/fintailflow/models/policy_flow.py": "0d587422351d4f85bc191241b2b85718a9bd7bab513f32ff0331877f4738ee63",
+        "src/fintailflow/models/conditional_flow.py": "3d4fb3839990af4055509ec23ba9f93a2f132dd53aa2cfd92e4f2fdaee5b0b30",
+        "src/fintailflow/data/__init__.py": "dd2e9d7162fb67fc9995af6ca45933f604653e6aeed5ab78cff390adb157c8b3",
+        "src/fintailflow/data/ff10.py": "1f4574901f16fb51bc2a62a8e37bc503e811573d11ff601496d0b16bfb1616f7",
+        "scripts/run_conditional_rolling_strict.py": "2c9c3e9b54ce1e0af75f2c9506cd2a98aea49dfe7989513c889af8ed022eba40",
+        "scripts/train_fold.py": "f3591d5adac43828a2e98073262fc7f7798e4362c47bcc10f574814ab49c534b",
+        "scripts/run_counterfactual_nft.py": "c8e5ee912c99f14e6d6aa2587c12f361e68cbba1b93eb942bf3eff6cf6daf299",
+        "scripts/evaluate_multimodal_seeds.py": "4b34f784553e846a2eb46c7965da12e3791bf7b1c350b092d197531db18622cb",
+        "scripts/evaluate_fold.py": "faa1e18f8056884285d12ac7b8bf68e306263c8433792f4d6e74aef7b58bf4a9",
+        "scripts/diagnose_conditioning.py": "8d18fa06e9dbcc5c59b39c74f66d433c6d8e344bc31dac66df27495f95a284fd",
+        "scripts/train_clbc_gate_fold0.py": "d070527fe154a7961621c18de66301947d366adf18135b3d6366487db65d14a4",
+        "scripts/run_multimodal_sft.py": "9ba33f120ebb1e9d004aa9734181a9a651623bef702991621429e4660002e33d",
+        "scripts/diagnose_mode_probabilities.py": "e2f878acdf40bf9f4ebdb4bc8a7eecc8605d941e8d9b3d831fc9208d67653b1e",
+        "scripts/diagnose_sft_weights.py": "5393585d6ab646cfe8afa01f53043f4e4896839e95e4c32dcac3a4792604192d",
+        "scripts/train_conditional_fold.py": "2afeaf1c625a0b4895dfd91dcffbe12c6f5fcbab806ed281447bf5fe56ac8ad7",
+        "scripts/run_cpre_continue.py": "fac657a72d245983a98fa3c0c794373d39fd4d7ccb59b0adf6183f96c072ed86",
+        "scripts/diagnose_reward_alignment.py": "025adea611b45759659d2780dce8596a7935c35cede86295ed5ee5269b45d510",
+        "scripts/run_cpre_multimodal.py": "bd6855830d56441194ff01136938f40f7a5d24b6aa9152918ac317c5e5c86a87",
+        "scripts/run_multimodal_diagnostics.py": "ab8e4bd3ebef8b788cc8f143f1904e8050a2a569ebf8851cbcd1f9d6fd9ca366",
+        "scripts/manage_artifacts.py": "974cb7bd8a3494366233bb4fa97336c89ea3f07814905b3922cad7f3e56f6bf1"
+      },
+      "runtime": {
+        "python": "3.10.20 (main, Jun 11 2026, 15:17:37) [GCC 14.3.0]",
+        "torch": "2.7.1+cu128",
+        "torch_cuda": "12.8",
+        "cudnn": 90701,
+        "deterministic_algorithms": true,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+      },
+      "result_sha256": {
+        "sampling_seeds/seed_comparison.csv": "e4c8b26f22f57968fac01fd4c2ea5b0ea0725548cfb1f7228ebf9af618530674",
+        "baseline_eval_summary.csv": "cf69b40659e65942a1c09e9939a1317533c9e543ab20cd27ae0e9b7b6988eb20"
+      },
+      "stage_status": [
+        {
+          "name": "market",
+          "status": "complete"
+        },
+        {
+          "name": "scenarios",
+          "status": "complete"
+        },
+        {
+          "name": "teacher",
+          "status": "complete"
+        },
+        {
+          "name": "direct_v3_bc",
+          "status": "complete"
+        },
+        {
+          "name": "on_policy_bc",
+          "status": "complete"
+        },
+        {
+          "name": "conditional",
+          "status": "complete"
+        },
+        {
+          "name": "independent_replay",
+          "status": "complete"
+        },
+        {
+          "name": "baseline",
+          "status": "complete"
+        }
+      ]
+    },
+    {
+      "fold": 2,
+      "run_id": "20261203T122545Z-bc57024a",
+      "test": {
+        "start": 2832,
+        "end_exclusive": 3084,
+        "first_date": "2018-08-30",
+        "last_date": "2019-08-30"
+      },
+      "data_sha256": "02ab4a6093a1cdddb497edf870cf871738a51b06fc726376ae3ff2d63fdf0f8e",
+      "source_sha256": {
+        "src/fintailflow/training.py": "8f0bdb23e6402500f4ea6ba1559e1f200ed59c42d6cf6ad7bbb8107db5590cdf",
+        "src/fintailflow/__init__.py": "a44c59d8045118d670db339d00ed2535756c6032affe8b0925a2e07cc075b96f",
+        "src/fintailflow/conditional_training.py": "c0407e56e7c84e3877ed4274950ace2889a1b9e24b2b683e430eea4c728274d6",
+        "src/fintailflow/experiments/closed_loop_residual_nft.py": "511bec9657e50c50cb43cbefd18f4e80a252a4327bf429d0f1cfa96eb8ffa4d5",
+        "src/fintailflow/experiments/bc_constraints.py": "3982347ee6b1d67ffc7cf62dc399b83a6e491d78776b9e505f90f57676cbe4a0",
+        "src/fintailflow/experiments/train_on_policy_bc.py": "f3dd99a6aa39e4894e77167c730e24eb39ef259c07909b931ebe645c52f9ce22",
+        "src/fintailflow/experiments/scenario_alignment.py": "be85a93696eeef354c9d5cde1ad36917515fa0bd7741deb909742d43ba0f61ee",
+        "src/fintailflow/experiments/trajectory_policy_compare.py": "b48b71c43192fa8059a3de6934cd1487a8d7ad7d65b168525f31cd172dabdf85",
+        "src/fintailflow/experiments/multimodal_execution.py": "ee924990cd0f235f703b8a8ccf79cdd14dabfc9d7ed3c92076998a8f968f26e7",
+        "src/fintailflow/experiments/__init__.py": "6cb4491445a319ab026d956493fd1ffd7ff4e6efd41324b022f7f6d5d8ef3dc9",
+        "src/fintailflow/experiments/closed_loop.py": "6f390d3e1059d3cef90d9e987a6de6646a5174dcf2cf6479d78f895f252debd0",
+        "src/fintailflow/experiments/multimodal_diagnostics.py": "1d0e9b4de2ccda3e672c5b327827907b0cb4b349b603c22cc2f6289d7a5f3b48",
+        "src/fintailflow/experiments/closed_loop_evaluate.py": "8f640032af538b72f933517c891c219b4935e3a274579b6be732bca0016445cb",
+        "src/fintailflow/experiments/metatrader_robust.py": "05337c2a2ddb07e2a47f1ec215a7f0860275d1927f87e4a3e04752f0fd7041b7",
+        "src/fintailflow/experiments/risk_state.py": "485c132c42f4ce2d5b7f92e498088ed550cd2409761d2e010c52ecf4bcae1e91",
+        "src/fintailflow/experiments/generate_etf_scenarios.py": "70b0ff157d8351bdd819637a0d698b666e7f1514d85367be00e9b9684b4cac2f",
+        "src/fintailflow/experiments/rolling.py": "a850d86a0117d3603246b4657f028156d9ff5bc981663d238186fc7279fc9185",
+        "src/fintailflow/experiments/trajectory_state_aligned_ablation.py": "0933839dd2f59c8b087be86065d7e92eb4616761a9f3d36fd18bb0c808788c67",
+        "src/fintailflow/experiments/ewma_teacher.py": "9d5122fc7fab04a740f669566c7680070dc19114dcb367bc4ab93291dc6fd725",
+        "src/fintailflow/experiments/policy_compare.py": "5e160507365435fdf7336a285a2fa53d1e0abe667987028446e9035eac767d23",
+        "src/fintailflow/experiments/asset_subset_teacher.py": "58c1cfe16aa7d452e3a986d5dd7d93b0a9b45cc48bd73ad2a572a80ba2ea1bbf",
+        "src/fintailflow/experiments/trajectory.py": "509d7fa70956f3c37b29057f4e92ae2577f5d009a5d315a9d042976426941ff6",
+        "src/fintailflow/config/__init__.py": "bfa273a32824e9ddc672d6432188714d7effdceb5055430252ac868dda3725b9",
+        "src/fintailflow/config/settings.py": "f6669649c289193e56195e2c7c815faa23d6bcc10d7215934a513536bf9c6d15",
+        "src/fintailflow/models/residual_flow.py": "2fc9ccf04822abaefd6925b8fd84532b8a22cc0bfc69f66239f666942c4a0144",
+        "src/fintailflow/models/trajectory_policy.py": "4cd36d1e4367060e8ba2329b36a92a27c49c8d3624f5b38b63f4a10b2a9c2600",
+        "src/fintailflow/models/mode_gate.py": "d30de3f3105ae377f03f3c5353f119bad3b6323288cf4901b94355b9ae14b54a",
+        "src/fintailflow/models/conditional_rolling.py": "ae487a06e12d17131fbec5cc0d66a306916f20c9af7a5241f1ad9fe61fe55bd5",
+        "src/fintailflow/models/__init__.py": "3491e963aad8f716402688197bb26859f95f6d0b31a31bd7c057613fdf316472",
+        "src/fintailflow/models/asset_token_residual_flow.py": "9578d0d733947bb6c3a9bcce0c50f8e83b216cc99f9b9ca9b9af6e958b5bb0e4",
+        "src/fintailflow/models/policy_flow.py": "0d587422351d4f85bc191241b2b85718a9bd7bab513f32ff0331877f4738ee63",
+        "src/fintailflow/models/conditional_flow.py": "3d4fb3839990af4055509ec23ba9f93a2f132dd53aa2cfd92e4f2fdaee5b0b30",
+        "src/fintailflow/data/__init__.py": "dd2e9d7162fb67fc9995af6ca45933f604653e6aeed5ab78cff390adb157c8b3",
+        "src/fintailflow/data/ff10.py": "1f4574901f16fb51bc2a62a8e37bc503e811573d11ff601496d0b16bfb1616f7",
+        "scripts/run_conditional_rolling_strict.py": "2c9c3e9b54ce1e0af75f2c9506cd2a98aea49dfe7989513c889af8ed022eba40",
+        "scripts/train_fold.py": "f3591d5adac43828a2e98073262fc7f7798e4362c47bcc10f574814ab49c534b",
+        "scripts/run_counterfactual_nft.py": "c8e5ee912c99f14e6d6aa2587c12f361e68cbba1b93eb942bf3eff6cf6daf299",
+        "scripts/evaluate_multimodal_seeds.py": "4b34f784553e846a2eb46c7965da12e3791bf7b1c350b092d197531db18622cb",
+        "scripts/evaluate_fold.py": "faa1e18f8056884285d12ac7b8bf68e306263c8433792f4d6e74aef7b58bf4a9",
+        "scripts/diagnose_conditioning.py": "8d18fa06e9dbcc5c59b39c74f66d433c6d8e344bc31dac66df27495f95a284fd",
+        "scripts/train_clbc_gate_fold0.py": "d070527fe154a7961621c18de66301947d366adf18135b3d6366487db65d14a4",
+        "scripts/run_multimodal_sft.py": "9ba33f120ebb1e9d004aa9734181a9a651623bef702991621429e4660002e33d",
+        "scripts/diagnose_mode_probabilities.py": "e2f878acdf40bf9f4ebdb4bc8a7eecc8605d941e8d9b3d831fc9208d67653b1e",
+        "scripts/diagnose_sft_weights.py": "5393585d6ab646cfe8afa01f53043f4e4896839e95e4c32dcac3a4792604192d",
+        "scripts/train_conditional_fold.py": "2afeaf1c625a0b4895dfd91dcffbe12c6f5fcbab806ed281447bf5fe56ac8ad7",
+        "scripts/run_cpre_continue.py": "fac657a72d245983a98fa3c0c794373d39fd4d7ccb59b0adf6183f96c072ed86",
+        "scripts/diagnose_reward_alignment.py": "025adea611b45759659d2780dce8596a7935c35cede86295ed5ee5269b45d510",
+        "scripts/run_cpre_multimodal.py": "bd6855830d56441194ff01136938f40f7a5d24b6aa9152918ac317c5e5c86a87",
+        "scripts/run_multimodal_diagnostics.py": "ab8e4bd3ebef8b788cc8f143f1904e8050a2a569ebf8851cbcd1f9d6fd9ca366",
+        "scripts/manage_artifacts.py": "974cb7bd8a3494366233bb4fa97336c89ea3f07814905b3922cad7f3e56f6bf1"
+      },
+      "runtime": {
+        "python": "3.10.20 (main, Jun 11 2026, 15:17:37) [GCC 14.3.0]",
+        "torch": "2.7.1+cu128",
+        "torch_cuda": "12.8",
+        "cudnn": 90701,
+        "deterministic_algorithms": true,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+      },
+      "result_sha256": {
+        "sampling_seeds/seed_comparison.csv": "b41d1ba3bbf6863e40fa00b9d1593e2a2320f6f803758c671525739a6e968b85",
+        "baseline_eval_summary.csv": "51e1b518a5edce4298c4ab8a2ed68731cccf07618cfe53f814e5cbbd2f7589eb"
+      },
+      "stage_status": [
+        {
+          "name": "market",
+          "status": "complete"
+        },
+        {
+          "name": "scenarios",
+          "status": "complete"
+        },
+        {
+          "name": "teacher",
+          "status": "complete"
+        },
+        {
+          "name": "direct_v3_bc",
+          "status": "complete"
+        },
+        {
+          "name": "on_policy_bc",
+          "status": "complete"
+        },
+        {
+          "name": "conditional",
+          "status": "complete"
+        },
+        {
+          "name": "independent_replay",
+          "status": "complete"
+        },
+        {
+          "name": "baseline",
+          "status": "complete"
+        }
+      ]
+    },
+    {
+      "fold": 3,
+      "run_id": "20261203T122545Z-6964a4cc",
+      "test": {
+        "start": 3084,
+        "end_exclusive": 3336,
+        "first_date": "2019-09-03",
+        "last_date": "2020-08-31"
+      },
+      "data_sha256": "02ab4a6093a1cdddb497edf870cf871738a51b06fc726376ae3ff2d63fdf0f8e",
+      "source_sha256": {
+        "src/fintailflow/training.py": "8f0bdb23e6402500f4ea6ba1559e1f200ed59c42d6cf6ad7bbb8107db5590cdf",
+        "src/fintailflow/__init__.py": "a44c59d8045118d670db339d00ed2535756c6032affe8b0925a2e07cc075b96f",
+        "src/fintailflow/conditional_training.py": "c0407e56e7c84e3877ed4274950ace2889a1b9e24b2b683e430eea4c728274d6",
+        "src/fintailflow/experiments/closed_loop_residual_nft.py": "511bec9657e50c50cb43cbefd18f4e80a252a4327bf429d0f1cfa96eb8ffa4d5",
+        "src/fintailflow/experiments/bc_constraints.py": "3982347ee6b1d67ffc7cf62dc399b83a6e491d78776b9e505f90f57676cbe4a0",
+        "src/fintailflow/experiments/train_on_policy_bc.py": "f3dd99a6aa39e4894e77167c730e24eb39ef259c07909b931ebe645c52f9ce22",
+        "src/fintailflow/experiments/scenario_alignment.py": "be85a93696eeef354c9d5cde1ad36917515fa0bd7741deb909742d43ba0f61ee",
+        "src/fintailflow/experiments/trajectory_policy_compare.py": "b48b71c43192fa8059a3de6934cd1487a8d7ad7d65b168525f31cd172dabdf85",
+        "src/fintailflow/experiments/multimodal_execution.py": "ee924990cd0f235f703b8a8ccf79cdd14dabfc9d7ed3c92076998a8f968f26e7",
+        "src/fintailflow/experiments/__init__.py": "6cb4491445a319ab026d956493fd1ffd7ff4e6efd41324b022f7f6d5d8ef3dc9",
+        "src/fintailflow/experiments/closed_loop.py": "6f390d3e1059d3cef90d9e987a6de6646a5174dcf2cf6479d78f895f252debd0",
+        "src/fintailflow/experiments/multimodal_diagnostics.py": "1d0e9b4de2ccda3e672c5b327827907b0cb4b349b603c22cc2f6289d7a5f3b48",
+        "src/fintailflow/experiments/closed_loop_evaluate.py": "8f640032af538b72f933517c891c219b4935e3a274579b6be732bca0016445cb",
+        "src/fintailflow/experiments/metatrader_robust.py": "05337c2a2ddb07e2a47f1ec215a7f0860275d1927f87e4a3e04752f0fd7041b7",
+        "src/fintailflow/experiments/risk_state.py": "485c132c42f4ce2d5b7f92e498088ed550cd2409761d2e010c52ecf4bcae1e91",
+        "src/fintailflow/experiments/generate_etf_scenarios.py": "70b0ff157d8351bdd819637a0d698b666e7f1514d85367be00e9b9684b4cac2f",
+        "src/fintailflow/experiments/rolling.py": "a850d86a0117d3603246b4657f028156d9ff5bc981663d238186fc7279fc9185",
+        "src/fintailflow/experiments/trajectory_state_aligned_ablation.py": "0933839dd2f59c8b087be86065d7e92eb4616761a9f3d36fd18bb0c808788c67",
+        "src/fintailflow/experiments/ewma_teacher.py": "9d5122fc7fab04a740f669566c7680070dc19114dcb367bc4ab93291dc6fd725",
+        "src/fintailflow/experiments/policy_compare.py": "5e160507365435fdf7336a285a2fa53d1e0abe667987028446e9035eac767d23",
+        "src/fintailflow/experiments/asset_subset_teacher.py": "58c1cfe16aa7d452e3a986d5dd7d93b0a9b45cc48bd73ad2a572a80ba2ea1bbf",
+        "src/fintailflow/experiments/trajectory.py": "509d7fa70956f3c37b29057f4e92ae2577f5d009a5d315a9d042976426941ff6",
+        "src/fintailflow/config/__init__.py": "bfa273a32824e9ddc672d6432188714d7effdceb5055430252ac868dda3725b9",
+        "src/fintailflow/config/settings.py": "f6669649c289193e56195e2c7c815faa23d6bcc10d7215934a513536bf9c6d15",
+        "src/fintailflow/models/residual_flow.py": "2fc9ccf04822abaefd6925b8fd84532b8a22cc0bfc69f66239f666942c4a0144",
+        "src/fintailflow/models/trajectory_policy.py": "4cd36d1e4367060e8ba2329b36a92a27c49c8d3624f5b38b63f4a10b2a9c2600",
+        "src/fintailflow/models/mode_gate.py": "d30de3f3105ae377f03f3c5353f119bad3b6323288cf4901b94355b9ae14b54a",
+        "src/fintailflow/models/conditional_rolling.py": "ae487a06e12d17131fbec5cc0d66a306916f20c9af7a5241f1ad9fe61fe55bd5",
+        "src/fintailflow/models/__init__.py": "3491e963aad8f716402688197bb26859f95f6d0b31a31bd7c057613fdf316472",
+        "src/fintailflow/models/asset_token_residual_flow.py": "9578d0d733947bb6c3a9bcce0c50f8e83b216cc99f9b9ca9b9af6e958b5bb0e4",
+        "src/fintailflow/models/policy_flow.py": "0d587422351d4f85bc191241b2b85718a9bd7bab513f32ff0331877f4738ee63",
+        "src/fintailflow/models/conditional_flow.py": "3d4fb3839990af4055509ec23ba9f93a2f132dd53aa2cfd92e4f2fdaee5b0b30",
+        "src/fintailflow/data/__init__.py": "dd2e9d7162fb67fc9995af6ca45933f604653e6aeed5ab78cff390adb157c8b3",
+        "src/fintailflow/data/ff10.py": "1f4574901f16fb51bc2a62a8e37bc503e811573d11ff601496d0b16bfb1616f7",
+        "scripts/run_conditional_rolling_strict.py": "2c9c3e9b54ce1e0af75f2c9506cd2a98aea49dfe7989513c889af8ed022eba40",
+        "scripts/train_fold.py": "f3591d5adac43828a2e98073262fc7f7798e4362c47bcc10f574814ab49c534b",
+        "scripts/run_counterfactual_nft.py": "c8e5ee912c99f14e6d6aa2587c12f361e68cbba1b93eb942bf3eff6cf6daf299",
+        "scripts/evaluate_multimodal_seeds.py": "4b34f784553e846a2eb46c7965da12e3791bf7b1c350b092d197531db18622cb",
+        "scripts/evaluate_fold.py": "faa1e18f8056884285d12ac7b8bf68e306263c8433792f4d6e74aef7b58bf4a9",
+        "scripts/diagnose_conditioning.py": "8d18fa06e9dbcc5c59b39c74f66d433c6d8e344bc31dac66df27495f95a284fd",
+        "scripts/train_clbc_gate_fold0.py": "d070527fe154a7961621c18de66301947d366adf18135b3d6366487db65d14a4",
+        "scripts/run_multimodal_sft.py": "9ba33f120ebb1e9d004aa9734181a9a651623bef702991621429e4660002e33d",
+        "scripts/diagnose_mode_probabilities.py": "e2f878acdf40bf9f4ebdb4bc8a7eecc8605d941e8d9b3d831fc9208d67653b1e",
+        "scripts/diagnose_sft_weights.py": "5393585d6ab646cfe8afa01f53043f4e4896839e95e4c32dcac3a4792604192d",
+        "scripts/train_conditional_fold.py": "2afeaf1c625a0b4895dfd91dcffbe12c6f5fcbab806ed281447bf5fe56ac8ad7",
+        "scripts/run_cpre_continue.py": "fac657a72d245983a98fa3c0c794373d39fd4d7ccb59b0adf6183f96c072ed86",
+        "scripts/diagnose_reward_alignment.py": "025adea611b45759659d2780dce8596a7935c35cede86295ed5ee5269b45d510",
+        "scripts/run_cpre_multimodal.py": "bd6855830d56441194ff01136938f40f7a5d24b6aa9152918ac317c5e5c86a87",
+        "scripts/run_multimodal_diagnostics.py": "ab8e4bd3ebef8b788cc8f143f1904e8050a2a569ebf8851cbcd1f9d6fd9ca366",
+        "scripts/manage_artifacts.py": "974cb7bd8a3494366233bb4fa97336c89ea3f07814905b3922cad7f3e56f6bf1"
+      },
+      "runtime": {
+        "python": "3.10.20 (main, Jun 11 2026, 15:17:37) [GCC 14.3.0]",
+        "torch": "2.7.1+cu128",
+        "torch_cuda": "12.8",
+        "cudnn": 90701,
+        "deterministic_algorithms": true,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+      },
+      "result_sha256": {
+        "sampling_seeds/seed_comparison.csv": "0d8c43d3d58a0fc8e5e524963947267ba5c79c94ecbed4b7604b736abef2ba5f",
+        "baseline_eval_summary.csv": "e6da1650ac9aa596220c10f0dfec8b0924b78b4bd4ed7f5ff98f0e4658479ca8"
+      },
+      "stage_status": [
+        {
+          "name": "market",
+          "status": "complete"
+        },
+        {
+          "name": "scenarios",
+          "status": "complete"
+        },
+        {
+          "name": "teacher",
+          "status": "complete"
+        },
+        {
+          "name": "direct_v3_bc",
+          "status": "complete"
+        },
+        {
+          "name": "on_policy_bc",
+          "status": "complete"
+        },
+        {
+          "name": "conditional",
+          "status": "complete"
+        },
+        {
+          "name": "independent_replay",
+          "status": "complete"
+        },
+        {
+          "name": "baseline",
+          "status": "complete"
+        }
+      ]
+    },
+    {
+      "fold": 4,
+      "run_id": "20261203T143804Z-55899ca9",
+      "test": {
+        "start": 3336,
+        "end_exclusive": 3588,
+        "first_date": "2020-09-01",
+        "last_date": "2021-08-31"
+      },
+      "data_sha256": "02ab4a6093a1cdddb497edf870cf871738a51b06fc726376ae3ff2d63fdf0f8e",
+      "source_sha256": {
+        "src/fintailflow/training.py": "8f0bdb23e6402500f4ea6ba1559e1f200ed59c42d6cf6ad7bbb8107db5590cdf",
+        "src/fintailflow/__init__.py": "a44c59d8045118d670db339d00ed2535756c6032affe8b0925a2e07cc075b96f",
+        "src/fintailflow/conditional_training.py": "c0407e56e7c84e3877ed4274950ace2889a1b9e24b2b683e430eea4c728274d6",
+        "src/fintailflow/experiments/closed_loop_residual_nft.py": "511bec9657e50c50cb43cbefd18f4e80a252a4327bf429d0f1cfa96eb8ffa4d5",
+        "src/fintailflow/experiments/bc_constraints.py": "3982347ee6b1d67ffc7cf62dc399b83a6e491d78776b9e505f90f57676cbe4a0",
+        "src/fintailflow/experiments/train_on_policy_bc.py": "f3dd99a6aa39e4894e77167c730e24eb39ef259c07909b931ebe645c52f9ce22",
+        "src/fintailflow/experiments/scenario_alignment.py": "be85a93696eeef354c9d5cde1ad36917515fa0bd7741deb909742d43ba0f61ee",
+        "src/fintailflow/experiments/trajectory_policy_compare.py": "b48b71c43192fa8059a3de6934cd1487a8d7ad7d65b168525f31cd172dabdf85",
+        "src/fintailflow/experiments/multimodal_execution.py": "ee924990cd0f235f703b8a8ccf79cdd14dabfc9d7ed3c92076998a8f968f26e7",
+        "src/fintailflow/experiments/__init__.py": "6cb4491445a319ab026d956493fd1ffd7ff4e6efd41324b022f7f6d5d8ef3dc9",
+        "src/fintailflow/experiments/closed_loop.py": "6f390d3e1059d3cef90d9e987a6de6646a5174dcf2cf6479d78f895f252debd0",
+        "src/fintailflow/experiments/multimodal_diagnostics.py": "1d0e9b4de2ccda3e672c5b327827907b0cb4b349b603c22cc2f6289d7a5f3b48",
+        "src/fintailflow/experiments/closed_loop_evaluate.py": "8f640032af538b72f933517c891c219b4935e3a274579b6be732bca0016445cb",
+        "src/fintailflow/experiments/metatrader_robust.py": "05337c2a2ddb07e2a47f1ec215a7f0860275d1927f87e4a3e04752f0fd7041b7",
+        "src/fintailflow/experiments/risk_state.py": "485c132c42f4ce2d5b7f92e498088ed550cd2409761d2e010c52ecf4bcae1e91",
+        "src/fintailflow/experiments/generate_etf_scenarios.py": "70b0ff157d8351bdd819637a0d698b666e7f1514d85367be00e9b9684b4cac2f",
+        "src/fintailflow/experiments/rolling.py": "a850d86a0117d3603246b4657f028156d9ff5bc981663d238186fc7279fc9185",
+        "src/fintailflow/experiments/trajectory_state_aligned_ablation.py": "0933839dd2f59c8b087be86065d7e92eb4616761a9f3d36fd18bb0c808788c67",
+        "src/fintailflow/experiments/ewma_teacher.py": "9d5122fc7fab04a740f669566c7680070dc19114dcb367bc4ab93291dc6fd725",
+        "src/fintailflow/experiments/policy_compare.py": "5e160507365435fdf7336a285a2fa53d1e0abe667987028446e9035eac767d23",
+        "src/fintailflow/experiments/asset_subset_teacher.py": "58c1cfe16aa7d452e3a986d5dd7d93b0a9b45cc48bd73ad2a572a80ba2ea1bbf",
+        "src/fintailflow/experiments/trajectory.py": "509d7fa70956f3c37b29057f4e92ae2577f5d009a5d315a9d042976426941ff6",
+        "src/fintailflow/config/__init__.py": "bfa273a32824e9ddc672d6432188714d7effdceb5055430252ac868dda3725b9",
+        "src/fintailflow/config/settings.py": "f6669649c289193e56195e2c7c815faa23d6bcc10d7215934a513536bf9c6d15",
+        "src/fintailflow/models/residual_flow.py": "2fc9ccf04822abaefd6925b8fd84532b8a22cc0bfc69f66239f666942c4a0144",
+        "src/fintailflow/models/trajectory_policy.py": "4cd36d1e4367060e8ba2329b36a92a27c49c8d3624f5b38b63f4a10b2a9c2600",
+        "src/fintailflow/models/mode_gate.py": "d30de3f3105ae377f03f3c5353f119bad3b6323288cf4901b94355b9ae14b54a",
+        "src/fintailflow/models/conditional_rolling.py": "ae487a06e12d17131fbec5cc0d66a306916f20c9af7a5241f1ad9fe61fe55bd5",
+        "src/fintailflow/models/__init__.py": "3491e963aad8f716402688197bb26859f95f6d0b31a31bd7c057613fdf316472",
+        "src/fintailflow/models/asset_token_residual_flow.py": "9578d0d733947bb6c3a9bcce0c50f8e83b216cc99f9b9ca9b9af6e958b5bb0e4",
+        "src/fintailflow/models/policy_flow.py": "0d587422351d4f85bc191241b2b85718a9bd7bab513f32ff0331877f4738ee63",
+        "src/fintailflow/models/conditional_flow.py": "3d4fb3839990af4055509ec23ba9f93a2f132dd53aa2cfd92e4f2fdaee5b0b30",
+        "src/fintailflow/data/__init__.py": "dd2e9d7162fb67fc9995af6ca45933f604653e6aeed5ab78cff390adb157c8b3",
+        "src/fintailflow/data/ff10.py": "1f4574901f16fb51bc2a62a8e37bc503e811573d11ff601496d0b16bfb1616f7",
+        "scripts/run_conditional_rolling_strict.py": "2c9c3e9b54ce1e0af75f2c9506cd2a98aea49dfe7989513c889af8ed022eba40",
+        "scripts/evaluate_seeds.py": "eb8cfcb49c92c215472f27b4390fc0eebb7c27d743e4f400ae25fbe7f30f62a0",
+        "scripts/train_fold.py": "f3591d5adac43828a2e98073262fc7f7798e4362c47bcc10f574814ab49c534b",
+        "scripts/run_counterfactual_nft.py": "c8e5ee912c99f14e6d6aa2587c12f361e68cbba1b93eb942bf3eff6cf6daf299",
+        "scripts/evaluate_multimodal_seeds.py": "4b34f784553e846a2eb46c7965da12e3791bf7b1c350b092d197531db18622cb",
+        "scripts/evaluate_fold.py": "faa1e18f8056884285d12ac7b8bf68e306263c8433792f4d6e74aef7b58bf4a9",
+        "scripts/diagnose_conditioning.py": "8d18fa06e9dbcc5c59b39c74f66d433c6d8e344bc31dac66df27495f95a284fd",
+        "scripts/train_clbc_gate_fold0.py": "d070527fe154a7961621c18de66301947d366adf18135b3d6366487db65d14a4",
+        "scripts/run_multimodal_sft.py": "9ba33f120ebb1e9d004aa9734181a9a651623bef702991621429e4660002e33d",
+        "scripts/diagnose_mode_probabilities.py": "e2f878acdf40bf9f4ebdb4bc8a7eecc8605d941e8d9b3d831fc9208d67653b1e",
+        "scripts/diagnose_sft_weights.py": "5393585d6ab646cfe8afa01f53043f4e4896839e95e4c32dcac3a4792604192d",
+        "scripts/train_conditional_fold.py": "2afeaf1c625a0b4895dfd91dcffbe12c6f5fcbab806ed281447bf5fe56ac8ad7",
+        "scripts/run_cpre_continue.py": "fac657a72d245983a98fa3c0c794373d39fd4d7ccb59b0adf6183f96c072ed86",
+        "scripts/diagnose_reward_alignment.py": "025adea611b45759659d2780dce8596a7935c35cede86295ed5ee5269b45d510",
+        "scripts/run_cpre_multimodal.py": "bd6855830d56441194ff01136938f40f7a5d24b6aa9152918ac317c5e5c86a87",
+        "scripts/run_multimodal_diagnostics.py": "ab8e4bd3ebef8b788cc8f143f1904e8050a2a569ebf8851cbcd1f9d6fd9ca366",
+        "scripts/manage_artifacts.py": "974cb7bd8a3494366233bb4fa97336c89ea3f07814905b3922cad7f3e56f6bf1"
+      },
+      "runtime": {
+        "python": "3.10.20 (main, Jun 11 2026, 15:17:37) [GCC 14.3.0]",
+        "torch": "2.7.1+cu128",
+        "torch_cuda": "12.8",
+        "cudnn": 90701,
+        "deterministic_algorithms": true,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+      },
+      "result_sha256": {
+        "sampling_seeds/seed_comparison.csv": "1737518efebb1cf6607abd1c002f0d175a791ccaad0018b6625b00ed33917c1c",
+        "baseline_eval_summary.csv": "dc5d65a2adb21ede22514a1cab2a06c8548d6b2b92c232f1f784a999e5fd9918"
+      },
+      "stage_status": [
+        {
+          "name": "market",
+          "status": "complete"
+        },
+        {
+          "name": "scenarios",
+          "status": "complete"
+        },
+        {
+          "name": "teacher",
+          "status": "complete"
+        },
+        {
+          "name": "direct_v3_bc",
+          "status": "complete"
+        },
+        {
+          "name": "on_policy_bc",
+          "status": "complete"
+        },
+        {
+          "name": "conditional",
+          "status": "complete"
+        },
+        {
+          "name": "independent_replay",
+          "status": "complete"
+        },
+        {
+          "name": "baseline",
+          "status": "complete"
+        }
+      ]
+    },
+    {
+      "fold": 5,
+      "run_id": "20261203T143804Z-bd78931b",
+      "test": {
+        "start": 3588,
+        "end_exclusive": 3840,
+        "first_date": "2021-09-01",
+        "last_date": "2022-08-31"
+      },
+      "data_sha256": "02ab4a6093a1cdddb497edf870cf871738a51b06fc726376ae3ff2d63fdf0f8e",
+      "source_sha256": {
+        "src/fintailflow/training.py": "8f0bdb23e6402500f4ea6ba1559e1f200ed59c42d6cf6ad7bbb8107db5590cdf",
+        "src/fintailflow/__init__.py": "a44c59d8045118d670db339d00ed2535756c6032affe8b0925a2e07cc075b96f",
+        "src/fintailflow/conditional_training.py": "c0407e56e7c84e3877ed4274950ace2889a1b9e24b2b683e430eea4c728274d6",
+        "src/fintailflow/experiments/closed_loop_residual_nft.py": "511bec9657e50c50cb43cbefd18f4e80a252a4327bf429d0f1cfa96eb8ffa4d5",
+        "src/fintailflow/experiments/bc_constraints.py": "3982347ee6b1d67ffc7cf62dc399b83a6e491d78776b9e505f90f57676cbe4a0",
+        "src/fintailflow/experiments/train_on_policy_bc.py": "f3dd99a6aa39e4894e77167c730e24eb39ef259c07909b931ebe645c52f9ce22",
+        "src/fintailflow/experiments/scenario_alignment.py": "be85a93696eeef354c9d5cde1ad36917515fa0bd7741deb909742d43ba0f61ee",
+        "src/fintailflow/experiments/trajectory_policy_compare.py": "b48b71c43192fa8059a3de6934cd1487a8d7ad7d65b168525f31cd172dabdf85",
+        "src/fintailflow/experiments/multimodal_execution.py": "ee924990cd0f235f703b8a8ccf79cdd14dabfc9d7ed3c92076998a8f968f26e7",
+        "src/fintailflow/experiments/__init__.py": "6cb4491445a319ab026d956493fd1ffd7ff4e6efd41324b022f7f6d5d8ef3dc9",
+        "src/fintailflow/experiments/closed_loop.py": "6f390d3e1059d3cef90d9e987a6de6646a5174dcf2cf6479d78f895f252debd0",
+        "src/fintailflow/experiments/multimodal_diagnostics.py": "1d0e9b4de2ccda3e672c5b327827907b0cb4b349b603c22cc2f6289d7a5f3b48",
+        "src/fintailflow/experiments/closed_loop_evaluate.py": "8f640032af538b72f933517c891c219b4935e3a274579b6be732bca0016445cb",
+        "src/fintailflow/experiments/metatrader_robust.py": "05337c2a2ddb07e2a47f1ec215a7f0860275d1927f87e4a3e04752f0fd7041b7",
+        "src/fintailflow/experiments/risk_state.py": "485c132c42f4ce2d5b7f92e498088ed550cd2409761d2e010c52ecf4bcae1e91",
+        "src/fintailflow/experiments/generate_etf_scenarios.py": "70b0ff157d8351bdd819637a0d698b666e7f1514d85367be00e9b9684b4cac2f",
+        "src/fintailflow/experiments/rolling.py": "a850d86a0117d3603246b4657f028156d9ff5bc981663d238186fc7279fc9185",
+        "src/fintailflow/experiments/trajectory_state_aligned_ablation.py": "0933839dd2f59c8b087be86065d7e92eb4616761a9f3d36fd18bb0c808788c67",
+        "src/fintailflow/experiments/ewma_teacher.py": "9d5122fc7fab04a740f669566c7680070dc19114dcb367bc4ab93291dc6fd725",
+        "src/fintailflow/experiments/policy_compare.py": "5e160507365435fdf7336a285a2fa53d1e0abe667987028446e9035eac767d23",
+        "src/fintailflow/experiments/asset_subset_teacher.py": "58c1cfe16aa7d452e3a986d5dd7d93b0a9b45cc48bd73ad2a572a80ba2ea1bbf",
+        "src/fintailflow/experiments/trajectory.py": "509d7fa70956f3c37b29057f4e92ae2577f5d009a5d315a9d042976426941ff6",
+        "src/fintailflow/config/__init__.py": "bfa273a32824e9ddc672d6432188714d7effdceb5055430252ac868dda3725b9",
+        "src/fintailflow/config/settings.py": "f6669649c289193e56195e2c7c815faa23d6bcc10d7215934a513536bf9c6d15",
+        "src/fintailflow/models/residual_flow.py": "2fc9ccf04822abaefd6925b8fd84532b8a22cc0bfc69f66239f666942c4a0144",
+        "src/fintailflow/models/trajectory_policy.py": "4cd36d1e4367060e8ba2329b36a92a27c49c8d3624f5b38b63f4a10b2a9c2600",
+        "src/fintailflow/models/mode_gate.py": "d30de3f3105ae377f03f3c5353f119bad3b6323288cf4901b94355b9ae14b54a",
+        "src/fintailflow/models/conditional_rolling.py": "ae487a06e12d17131fbec5cc0d66a306916f20c9af7a5241f1ad9fe61fe55bd5",
+        "src/fintailflow/models/__init__.py": "3491e963aad8f716402688197bb26859f95f6d0b31a31bd7c057613fdf316472",
+        "src/fintailflow/models/asset_token_residual_flow.py": "9578d0d733947bb6c3a9bcce0c50f8e83b216cc99f9b9ca9b9af6e958b5bb0e4",
+        "src/fintailflow/models/policy_flow.py": "0d587422351d4f85bc191241b2b85718a9bd7bab513f32ff0331877f4738ee63",
+        "src/fintailflow/models/conditional_flow.py": "3d4fb3839990af4055509ec23ba9f93a2f132dd53aa2cfd92e4f2fdaee5b0b30",
+        "src/fintailflow/data/__init__.py": "dd2e9d7162fb67fc9995af6ca45933f604653e6aeed5ab78cff390adb157c8b3",
+        "src/fintailflow/data/ff10.py": "1f4574901f16fb51bc2a62a8e37bc503e811573d11ff601496d0b16bfb1616f7",
+        "scripts/run_conditional_rolling_strict.py": "2c9c3e9b54ce1e0af75f2c9506cd2a98aea49dfe7989513c889af8ed022eba40",
+        "scripts/evaluate_seeds.py": "eb8cfcb49c92c215472f27b4390fc0eebb7c27d743e4f400ae25fbe7f30f62a0",
+        "scripts/train_fold.py": "f3591d5adac43828a2e98073262fc7f7798e4362c47bcc10f574814ab49c534b",
+        "scripts/run_counterfactual_nft.py": "c8e5ee912c99f14e6d6aa2587c12f361e68cbba1b93eb942bf3eff6cf6daf299",
+        "scripts/evaluate_multimodal_seeds.py": "4b34f784553e846a2eb46c7965da12e3791bf7b1c350b092d197531db18622cb",
+        "scripts/evaluate_fold.py": "faa1e18f8056884285d12ac7b8bf68e306263c8433792f4d6e74aef7b58bf4a9",
+        "scripts/diagnose_conditioning.py": "8d18fa06e9dbcc5c59b39c74f66d433c6d8e344bc31dac66df27495f95a284fd",
+        "scripts/train_clbc_gate_fold0.py": "d070527fe154a7961621c18de66301947d366adf18135b3d6366487db65d14a4",
+        "scripts/run_multimodal_sft.py": "9ba33f120ebb1e9d004aa9734181a9a651623bef702991621429e4660002e33d",
+        "scripts/diagnose_mode_probabilities.py": "e2f878acdf40bf9f4ebdb4bc8a7eecc8605d941e8d9b3d831fc9208d67653b1e",
+        "scripts/diagnose_sft_weights.py": "5393585d6ab646cfe8afa01f53043f4e4896839e95e4c32dcac3a4792604192d",
+        "scripts/train_conditional_fold.py": "2afeaf1c625a0b4895dfd91dcffbe12c6f5fcbab806ed281447bf5fe56ac8ad7",
+        "scripts/run_cpre_continue.py": "fac657a72d245983a98fa3c0c794373d39fd4d7ccb59b0adf6183f96c072ed86",
+        "scripts/diagnose_reward_alignment.py": "025adea611b45759659d2780dce8596a7935c35cede86295ed5ee5269b45d510",
+        "scripts/run_cpre_multimodal.py": "bd6855830d56441194ff01136938f40f7a5d24b6aa9152918ac317c5e5c86a87",
+        "scripts/run_multimodal_diagnostics.py": "ab8e4bd3ebef8b788cc8f143f1904e8050a2a569ebf8851cbcd1f9d6fd9ca366",
+        "scripts/manage_artifacts.py": "974cb7bd8a3494366233bb4fa97336c89ea3f07814905b3922cad7f3e56f6bf1"
+      },
+      "runtime": {
+        "python": "3.10.20 (main, Jun 11 2026, 15:17:37) [GCC 14.3.0]",
+        "torch": "2.7.1+cu128",
+        "torch_cuda": "12.8",
+        "cudnn": 90701,
+        "deterministic_algorithms": true,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+      },
+      "result_sha256": {
+        "sampling_seeds/seed_comparison.csv": "3a227bb145905c880d11ae085599e95f18c840a251446051ec5301ca1443649d",
+        "baseline_eval_summary.csv": "c834c9a3edbf8c4fc40afd2ba7948055733964d7a794025b4146d87fe453f363"
+      },
+      "stage_status": [
+        {
+          "name": "market",
+          "status": "complete"
+        },
+        {
+          "name": "scenarios",
+          "status": "complete"
+        },
+        {
+          "name": "teacher",
+          "status": "complete"
+        },
+        {
+          "name": "direct_v3_bc",
+          "status": "complete"
+        },
+        {
+          "name": "on_policy_bc",
+          "status": "complete"
+        },
+        {
+          "name": "conditional",
+          "status": "complete"
+        },
+        {
+          "name": "independent_replay",
+          "status": "complete"
+        },
+        {
+          "name": "baseline",
+          "status": "complete"
+        }
+      ]
+    },
+    {
+      "fold": 6,
+      "run_id": "20261203T143808Z-fd8442e8",
+      "test": {
+        "start": 3840,
+        "end_exclusive": 4092,
+        "first_date": "2022-09-01",
+        "last_date": "2023-09-01"
+      },
+      "data_sha256": "02ab4a6093a1cdddb497edf870cf871738a51b06fc726376ae3ff2d63fdf0f8e",
+      "source_sha256": {
+        "src/fintailflow/training.py": "8f0bdb23e6402500f4ea6ba1559e1f200ed59c42d6cf6ad7bbb8107db5590cdf",
+        "src/fintailflow/__init__.py": "a44c59d8045118d670db339d00ed2535756c6032affe8b0925a2e07cc075b96f",
+        "src/fintailflow/conditional_training.py": "c0407e56e7c84e3877ed4274950ace2889a1b9e24b2b683e430eea4c728274d6",
+        "src/fintailflow/experiments/closed_loop_residual_nft.py": "511bec9657e50c50cb43cbefd18f4e80a252a4327bf429d0f1cfa96eb8ffa4d5",
+        "src/fintailflow/experiments/bc_constraints.py": "3982347ee6b1d67ffc7cf62dc399b83a6e491d78776b9e505f90f57676cbe4a0",
+        "src/fintailflow/experiments/train_on_policy_bc.py": "f3dd99a6aa39e4894e77167c730e24eb39ef259c07909b931ebe645c52f9ce22",
+        "src/fintailflow/experiments/scenario_alignment.py": "be85a93696eeef354c9d5cde1ad36917515fa0bd7741deb909742d43ba0f61ee",
+        "src/fintailflow/experiments/trajectory_policy_compare.py": "b48b71c43192fa8059a3de6934cd1487a8d7ad7d65b168525f31cd172dabdf85",
+        "src/fintailflow/experiments/multimodal_execution.py": "ee924990cd0f235f703b8a8ccf79cdd14dabfc9d7ed3c92076998a8f968f26e7",
+        "src/fintailflow/experiments/__init__.py": "6cb4491445a319ab026d956493fd1ffd7ff4e6efd41324b022f7f6d5d8ef3dc9",
+        "src/fintailflow/experiments/closed_loop.py": "6f390d3e1059d3cef90d9e987a6de6646a5174dcf2cf6479d78f895f252debd0",
+        "src/fintailflow/experiments/multimodal_diagnostics.py": "1d0e9b4de2ccda3e672c5b327827907b0cb4b349b603c22cc2f6289d7a5f3b48",
+        "src/fintailflow/experiments/closed_loop_evaluate.py": "8f640032af538b72f933517c891c219b4935e3a274579b6be732bca0016445cb",
+        "src/fintailflow/experiments/metatrader_robust.py": "05337c2a2ddb07e2a47f1ec215a7f0860275d1927f87e4a3e04752f0fd7041b7",
+        "src/fintailflow/experiments/risk_state.py": "485c132c42f4ce2d5b7f92e498088ed550cd2409761d2e010c52ecf4bcae1e91",
+        "src/fintailflow/experiments/generate_etf_scenarios.py": "70b0ff157d8351bdd819637a0d698b666e7f1514d85367be00e9b9684b4cac2f",
+        "src/fintailflow/experiments/rolling.py": "a850d86a0117d3603246b4657f028156d9ff5bc981663d238186fc7279fc9185",
+        "src/fintailflow/experiments/trajectory_state_aligned_ablation.py": "0933839dd2f59c8b087be86065d7e92eb4616761a9f3d36fd18bb0c808788c67",
+        "src/fintailflow/experiments/ewma_teacher.py": "9d5122fc7fab04a740f669566c7680070dc19114dcb367bc4ab93291dc6fd725",
+        "src/fintailflow/experiments/policy_compare.py": "5e160507365435fdf7336a285a2fa53d1e0abe667987028446e9035eac767d23",
+        "src/fintailflow/experiments/asset_subset_teacher.py": "58c1cfe16aa7d452e3a986d5dd7d93b0a9b45cc48bd73ad2a572a80ba2ea1bbf",
+        "src/fintailflow/experiments/trajectory.py": "509d7fa70956f3c37b29057f4e92ae2577f5d009a5d315a9d042976426941ff6",
+        "src/fintailflow/config/__init__.py": "bfa273a32824e9ddc672d6432188714d7effdceb5055430252ac868dda3725b9",
+        "src/fintailflow/config/settings.py": "f6669649c289193e56195e2c7c815faa23d6bcc10d7215934a513536bf9c6d15",
+        "src/fintailflow/models/residual_flow.py": "2fc9ccf04822abaefd6925b8fd84532b8a22cc0bfc69f66239f666942c4a0144",
+        "src/fintailflow/models/trajectory_policy.py": "4cd36d1e4367060e8ba2329b36a92a27c49c8d3624f5b38b63f4a10b2a9c2600",
+        "src/fintailflow/models/mode_gate.py": "d30de3f3105ae377f03f3c5353f119bad3b6323288cf4901b94355b9ae14b54a",
+        "src/fintailflow/models/conditional_rolling.py": "ae487a06e12d17131fbec5cc0d66a306916f20c9af7a5241f1ad9fe61fe55bd5",
+        "src/fintailflow/models/__init__.py": "3491e963aad8f716402688197bb26859f95f6d0b31a31bd7c057613fdf316472",
+        "src/fintailflow/models/asset_token_residual_flow.py": "9578d0d733947bb6c3a9bcce0c50f8e83b216cc99f9b9ca9b9af6e958b5bb0e4",
+        "src/fintailflow/models/policy_flow.py": "0d587422351d4f85bc191241b2b85718a9bd7bab513f32ff0331877f4738ee63",
+        "src/fintailflow/models/conditional_flow.py": "3d4fb3839990af4055509ec23ba9f93a2f132dd53aa2cfd92e4f2fdaee5b0b30",
+        "src/fintailflow/data/__init__.py": "dd2e9d7162fb67fc9995af6ca45933f604653e6aeed5ab78cff390adb157c8b3",
+        "src/fintailflow/data/ff10.py": "1f4574901f16fb51bc2a62a8e37bc503e811573d11ff601496d0b16bfb1616f7",
+        "scripts/run_conditional_rolling_strict.py": "2c9c3e9b54ce1e0af75f2c9506cd2a98aea49dfe7989513c889af8ed022eba40",
+        "scripts/evaluate_seeds.py": "eb8cfcb49c92c215472f27b4390fc0eebb7c27d743e4f400ae25fbe7f30f62a0",
+        "scripts/train_fold.py": "f3591d5adac43828a2e98073262fc7f7798e4362c47bcc10f574814ab49c534b",
+        "scripts/run_counterfactual_nft.py": "c8e5ee912c99f14e6d6aa2587c12f361e68cbba1b93eb942bf3eff6cf6daf299",
+        "scripts/evaluate_multimodal_seeds.py": "4b34f784553e846a2eb46c7965da12e3791bf7b1c350b092d197531db18622cb",
+        "scripts/evaluate_fold.py": "faa1e18f8056884285d12ac7b8bf68e306263c8433792f4d6e74aef7b58bf4a9",
+        "scripts/diagnose_conditioning.py": "8d18fa06e9dbcc5c59b39c74f66d433c6d8e344bc31dac66df27495f95a284fd",
+        "scripts/train_clbc_gate_fold0.py": "d070527fe154a7961621c18de66301947d366adf18135b3d6366487db65d14a4",
+        "scripts/run_multimodal_sft.py": "9ba33f120ebb1e9d004aa9734181a9a651623bef702991621429e4660002e33d",
+        "scripts/diagnose_mode_probabilities.py": "e2f878acdf40bf9f4ebdb4bc8a7eecc8605d941e8d9b3d831fc9208d67653b1e",
+        "scripts/diagnose_sft_weights.py": "5393585d6ab646cfe8afa01f53043f4e4896839e95e4c32dcac3a4792604192d",
+        "scripts/train_conditional_fold.py": "2afeaf1c625a0b4895dfd91dcffbe12c6f5fcbab806ed281447bf5fe56ac8ad7",
+        "scripts/run_cpre_continue.py": "fac657a72d245983a98fa3c0c794373d39fd4d7ccb59b0adf6183f96c072ed86",
+        "scripts/diagnose_reward_alignment.py": "025adea611b45759659d2780dce8596a7935c35cede86295ed5ee5269b45d510",
+        "scripts/run_cpre_multimodal.py": "bd6855830d56441194ff01136938f40f7a5d24b6aa9152918ac317c5e5c86a87",
+        "scripts/run_multimodal_diagnostics.py": "ab8e4bd3ebef8b788cc8f143f1904e8050a2a569ebf8851cbcd1f9d6fd9ca366",
+        "scripts/manage_artifacts.py": "974cb7bd8a3494366233bb4fa97336c89ea3f07814905b3922cad7f3e56f6bf1"
+      },
+      "runtime": {
+        "python": "3.10.20 (main, Jun 11 2026, 15:17:37) [GCC 14.3.0]",
+        "torch": "2.7.1+cu128",
+        "torch_cuda": "12.8",
+        "cudnn": 90701,
+        "deterministic_algorithms": true,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+      },
+      "result_sha256": {
+        "sampling_seeds/seed_comparison.csv": "29eae85b31bbab60d1f045326482340c0ee8a30aa34897e2fc1472bd631c624e",
+        "baseline_eval_summary.csv": "45132efc9ca5520fd7095aaa5df7253731c1f74cc64377ebeced1e08f6c65b58"
+      },
+      "stage_status": [
+        {
+          "name": "market",
+          "status": "complete"
+        },
+        {
+          "name": "scenarios",
+          "status": "complete"
+        },
+        {
+          "name": "teacher",
+          "status": "complete"
+        },
+        {
+          "name": "direct_v3_bc",
+          "status": "complete"
+        },
+        {
+          "name": "on_policy_bc",
+          "status": "complete"
+        },
+        {
+          "name": "conditional",
+          "status": "complete"
+        },
+        {
+          "name": "independent_replay",
+          "status": "complete"
+        },
+        {
+          "name": "baseline",
+          "status": "complete"
+        }
+      ]
+    },
+    {
+      "fold": 7,
+      "run_id": "20261203T143809Z-bf6ca7f6",
+      "test": {
+        "start": 4092,
+        "end_exclusive": 4344,
+        "first_date": "2023-09-05",
+        "last_date": "2024-09-04"
+      },
+      "data_sha256": "02ab4a6093a1cdddb497edf870cf871738a51b06fc726376ae3ff2d63fdf0f8e",
+      "source_sha256": {
+        "src/fintailflow/training.py": "8f0bdb23e6402500f4ea6ba1559e1f200ed59c42d6cf6ad7bbb8107db5590cdf",
+        "src/fintailflow/__init__.py": "a44c59d8045118d670db339d00ed2535756c6032affe8b0925a2e07cc075b96f",
+        "src/fintailflow/conditional_training.py": "c0407e56e7c84e3877ed4274950ace2889a1b9e24b2b683e430eea4c728274d6",
+        "src/fintailflow/experiments/closed_loop_residual_nft.py": "511bec9657e50c50cb43cbefd18f4e80a252a4327bf429d0f1cfa96eb8ffa4d5",
+        "src/fintailflow/experiments/bc_constraints.py": "3982347ee6b1d67ffc7cf62dc399b83a6e491d78776b9e505f90f57676cbe4a0",
+        "src/fintailflow/experiments/train_on_policy_bc.py": "f3dd99a6aa39e4894e77167c730e24eb39ef259c07909b931ebe645c52f9ce22",
+        "src/fintailflow/experiments/scenario_alignment.py": "be85a93696eeef354c9d5cde1ad36917515fa0bd7741deb909742d43ba0f61ee",
+        "src/fintailflow/experiments/trajectory_policy_compare.py": "b48b71c43192fa8059a3de6934cd1487a8d7ad7d65b168525f31cd172dabdf85",
+        "src/fintailflow/experiments/multimodal_execution.py": "ee924990cd0f235f703b8a8ccf79cdd14dabfc9d7ed3c92076998a8f968f26e7",
+        "src/fintailflow/experiments/__init__.py": "6cb4491445a319ab026d956493fd1ffd7ff4e6efd41324b022f7f6d5d8ef3dc9",
+        "src/fintailflow/experiments/closed_loop.py": "6f390d3e1059d3cef90d9e987a6de6646a5174dcf2cf6479d78f895f252debd0",
+        "src/fintailflow/experiments/multimodal_diagnostics.py": "1d0e9b4de2ccda3e672c5b327827907b0cb4b349b603c22cc2f6289d7a5f3b48",
+        "src/fintailflow/experiments/closed_loop_evaluate.py": "8f640032af538b72f933517c891c219b4935e3a274579b6be732bca0016445cb",
+        "src/fintailflow/experiments/metatrader_robust.py": "05337c2a2ddb07e2a47f1ec215a7f0860275d1927f87e4a3e04752f0fd7041b7",
+        "src/fintailflow/experiments/risk_state.py": "485c132c42f4ce2d5b7f92e498088ed550cd2409761d2e010c52ecf4bcae1e91",
+        "src/fintailflow/experiments/generate_etf_scenarios.py": "70b0ff157d8351bdd819637a0d698b666e7f1514d85367be00e9b9684b4cac2f",
+        "src/fintailflow/experiments/rolling.py": "a850d86a0117d3603246b4657f028156d9ff5bc981663d238186fc7279fc9185",
+        "src/fintailflow/experiments/trajectory_state_aligned_ablation.py": "0933839dd2f59c8b087be86065d7e92eb4616761a9f3d36fd18bb0c808788c67",
+        "src/fintailflow/experiments/ewma_teacher.py": "9d5122fc7fab04a740f669566c7680070dc19114dcb367bc4ab93291dc6fd725",
+        "src/fintailflow/experiments/policy_compare.py": "5e160507365435fdf7336a285a2fa53d1e0abe667987028446e9035eac767d23",
+        "src/fintailflow/experiments/asset_subset_teacher.py": "58c1cfe16aa7d452e3a986d5dd7d93b0a9b45cc48bd73ad2a572a80ba2ea1bbf",
+        "src/fintailflow/experiments/trajectory.py": "509d7fa70956f3c37b29057f4e92ae2577f5d009a5d315a9d042976426941ff6",
+        "src/fintailflow/config/__init__.py": "bfa273a32824e9ddc672d6432188714d7effdceb5055430252ac868dda3725b9",
+        "src/fintailflow/config/settings.py": "f6669649c289193e56195e2c7c815faa23d6bcc10d7215934a513536bf9c6d15",
+        "src/fintailflow/models/residual_flow.py": "2fc9ccf04822abaefd6925b8fd84532b8a22cc0bfc69f66239f666942c4a0144",
+        "src/fintailflow/models/trajectory_policy.py": "4cd36d1e4367060e8ba2329b36a92a27c49c8d3624f5b38b63f4a10b2a9c2600",
+        "src/fintailflow/models/mode_gate.py": "d30de3f3105ae377f03f3c5353f119bad3b6323288cf4901b94355b9ae14b54a",
+        "src/fintailflow/models/conditional_rolling.py": "ae487a06e12d17131fbec5cc0d66a306916f20c9af7a5241f1ad9fe61fe55bd5",
+        "src/fintailflow/models/__init__.py": "3491e963aad8f716402688197bb26859f95f6d0b31a31bd7c057613fdf316472",
+        "src/fintailflow/models/asset_token_residual_flow.py": "9578d0d733947bb6c3a9bcce0c50f8e83b216cc99f9b9ca9b9af6e958b5bb0e4",
+        "src/fintailflow/models/policy_flow.py": "0d587422351d4f85bc191241b2b85718a9bd7bab513f32ff0331877f4738ee63",
+        "src/fintailflow/models/conditional_flow.py": "3d4fb3839990af4055509ec23ba9f93a2f132dd53aa2cfd92e4f2fdaee5b0b30",
+        "src/fintailflow/data/__init__.py": "dd2e9d7162fb67fc9995af6ca45933f604653e6aeed5ab78cff390adb157c8b3",
+        "src/fintailflow/data/ff10.py": "1f4574901f16fb51bc2a62a8e37bc503e811573d11ff601496d0b16bfb1616f7",
+        "scripts/run_conditional_rolling_strict.py": "2c9c3e9b54ce1e0af75f2c9506cd2a98aea49dfe7989513c889af8ed022eba40",
+        "scripts/evaluate_seeds.py": "eb8cfcb49c92c215472f27b4390fc0eebb7c27d743e4f400ae25fbe7f30f62a0",
+        "scripts/train_fold.py": "f3591d5adac43828a2e98073262fc7f7798e4362c47bcc10f574814ab49c534b",
+        "scripts/run_counterfactual_nft.py": "c8e5ee912c99f14e6d6aa2587c12f361e68cbba1b93eb942bf3eff6cf6daf299",
+        "scripts/evaluate_multimodal_seeds.py": "4b34f784553e846a2eb46c7965da12e3791bf7b1c350b092d197531db18622cb",
+        "scripts/evaluate_fold.py": "faa1e18f8056884285d12ac7b8bf68e306263c8433792f4d6e74aef7b58bf4a9",
+        "scripts/diagnose_conditioning.py": "8d18fa06e9dbcc5c59b39c74f66d433c6d8e344bc31dac66df27495f95a284fd",
+        "scripts/train_clbc_gate_fold0.py": "d070527fe154a7961621c18de66301947d366adf18135b3d6366487db65d14a4",
+        "scripts/run_multimodal_sft.py": "9ba33f120ebb1e9d004aa9734181a9a651623bef702991621429e4660002e33d",
+        "scripts/diagnose_mode_probabilities.py": "e2f878acdf40bf9f4ebdb4bc8a7eecc8605d941e8d9b3d831fc9208d67653b1e",
+        "scripts/diagnose_sft_weights.py": "5393585d6ab646cfe8afa01f53043f4e4896839e95e4c32dcac3a4792604192d",
+        "scripts/train_conditional_fold.py": "2afeaf1c625a0b4895dfd91dcffbe12c6f5fcbab806ed281447bf5fe56ac8ad7",
+        "scripts/run_cpre_continue.py": "fac657a72d245983a98fa3c0c794373d39fd4d7ccb59b0adf6183f96c072ed86",
+        "scripts/diagnose_reward_alignment.py": "025adea611b45759659d2780dce8596a7935c35cede86295ed5ee5269b45d510",
+        "scripts/run_cpre_multimodal.py": "bd6855830d56441194ff01136938f40f7a5d24b6aa9152918ac317c5e5c86a87",
+        "scripts/run_multimodal_diagnostics.py": "ab8e4bd3ebef8b788cc8f143f1904e8050a2a569ebf8851cbcd1f9d6fd9ca366",
+        "scripts/manage_artifacts.py": "974cb7bd8a3494366233bb4fa97336c89ea3f07814905b3922cad7f3e56f6bf1"
+      },
+      "runtime": {
+        "python": "3.10.20 (main, Jun 11 2026, 15:17:37) [GCC 14.3.0]",
+        "torch": "2.7.1+cu128",
+        "torch_cuda": "12.8",
+        "cudnn": 90701,
+        "deterministic_algorithms": true,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+      },
+      "result_sha256": {
+        "sampling_seeds/seed_comparison.csv": "d83af9fea08d8ddec4614f8271aa43af6fba0285ff67b754f14df4e51aebf730",
+        "baseline_eval_summary.csv": "1c7c231821b9360c61528989a533e9926919879c66829158d105c09ae0b991e9"
+      },
+      "stage_status": [
+        {
+          "name": "market",
+          "status": "complete"
+        },
+        {
+          "name": "scenarios",
+          "status": "complete"
+        },
+        {
+          "name": "teacher",
+          "status": "complete"
+        },
+        {
+          "name": "direct_v3_bc",
+          "status": "complete"
+        },
+        {
+          "name": "on_policy_bc",
+          "status": "complete"
+        },
+        {
+          "name": "conditional",
+          "status": "complete"
+        },
+        {
+          "name": "independent_replay",
+          "status": "complete"
+        },
+        {
+          "name": "baseline",
+          "status": "complete"
+        }
+      ]
+    },
+    {
+      "fold": 8,
+      "run_id": "20261203T143809Z-4786d581",
+      "test": {
+        "start": 4344,
+        "end_exclusive": 4596,
+        "first_date": "2024-09-05",
+        "last_date": "2025-09-08"
+      },
+      "data_sha256": "02ab4a6093a1cdddb497edf870cf871738a51b06fc726376ae3ff2d63fdf0f8e",
+      "source_sha256": {
+        "src/fintailflow/training.py": "8f0bdb23e6402500f4ea6ba1559e1f200ed59c42d6cf6ad7bbb8107db5590cdf",
+        "src/fintailflow/__init__.py": "a44c59d8045118d670db339d00ed2535756c6032affe8b0925a2e07cc075b96f",
+        "src/fintailflow/conditional_training.py": "c0407e56e7c84e3877ed4274950ace2889a1b9e24b2b683e430eea4c728274d6",
+        "src/fintailflow/experiments/closed_loop_residual_nft.py": "511bec9657e50c50cb43cbefd18f4e80a252a4327bf429d0f1cfa96eb8ffa4d5",
+        "src/fintailflow/experiments/bc_constraints.py": "3982347ee6b1d67ffc7cf62dc399b83a6e491d78776b9e505f90f57676cbe4a0",
+        "src/fintailflow/experiments/train_on_policy_bc.py": "f3dd99a6aa39e4894e77167c730e24eb39ef259c07909b931ebe645c52f9ce22",
+        "src/fintailflow/experiments/scenario_alignment.py": "be85a93696eeef354c9d5cde1ad36917515fa0bd7741deb909742d43ba0f61ee",
+        "src/fintailflow/experiments/trajectory_policy_compare.py": "b48b71c43192fa8059a3de6934cd1487a8d7ad7d65b168525f31cd172dabdf85",
+        "src/fintailflow/experiments/multimodal_execution.py": "ee924990cd0f235f703b8a8ccf79cdd14dabfc9d7ed3c92076998a8f968f26e7",
+        "src/fintailflow/experiments/__init__.py": "6cb4491445a319ab026d956493fd1ffd7ff4e6efd41324b022f7f6d5d8ef3dc9",
+        "src/fintailflow/experiments/closed_loop.py": "6f390d3e1059d3cef90d9e987a6de6646a5174dcf2cf6479d78f895f252debd0",
+        "src/fintailflow/experiments/multimodal_diagnostics.py": "1d0e9b4de2ccda3e672c5b327827907b0cb4b349b603c22cc2f6289d7a5f3b48",
+        "src/fintailflow/experiments/closed_loop_evaluate.py": "8f640032af538b72f933517c891c219b4935e3a274579b6be732bca0016445cb",
+        "src/fintailflow/experiments/metatrader_robust.py": "05337c2a2ddb07e2a47f1ec215a7f0860275d1927f87e4a3e04752f0fd7041b7",
+        "src/fintailflow/experiments/risk_state.py": "485c132c42f4ce2d5b7f92e498088ed550cd2409761d2e010c52ecf4bcae1e91",
+        "src/fintailflow/experiments/generate_etf_scenarios.py": "70b0ff157d8351bdd819637a0d698b666e7f1514d85367be00e9b9684b4cac2f",
+        "src/fintailflow/experiments/rolling.py": "a850d86a0117d3603246b4657f028156d9ff5bc981663d238186fc7279fc9185",
+        "src/fintailflow/experiments/trajectory_state_aligned_ablation.py": "0933839dd2f59c8b087be86065d7e92eb4616761a9f3d36fd18bb0c808788c67",
+        "src/fintailflow/experiments/ewma_teacher.py": "9d5122fc7fab04a740f669566c7680070dc19114dcb367bc4ab93291dc6fd725",
+        "src/fintailflow/experiments/policy_compare.py": "5e160507365435fdf7336a285a2fa53d1e0abe667987028446e9035eac767d23",
+        "src/fintailflow/experiments/asset_subset_teacher.py": "58c1cfe16aa7d452e3a986d5dd7d93b0a9b45cc48bd73ad2a572a80ba2ea1bbf",
+        "src/fintailflow/experiments/trajectory.py": "509d7fa70956f3c37b29057f4e92ae2577f5d009a5d315a9d042976426941ff6",
+        "src/fintailflow/config/__init__.py": "bfa273a32824e9ddc672d6432188714d7effdceb5055430252ac868dda3725b9",
+        "src/fintailflow/config/settings.py": "f6669649c289193e56195e2c7c815faa23d6bcc10d7215934a513536bf9c6d15",
+        "src/fintailflow/models/residual_flow.py": "2fc9ccf04822abaefd6925b8fd84532b8a22cc0bfc69f66239f666942c4a0144",
+        "src/fintailflow/models/trajectory_policy.py": "4cd36d1e4367060e8ba2329b36a92a27c49c8d3624f5b38b63f4a10b2a9c2600",
+        "src/fintailflow/models/mode_gate.py": "d30de3f3105ae377f03f3c5353f119bad3b6323288cf4901b94355b9ae14b54a",
+        "src/fintailflow/models/conditional_rolling.py": "ae487a06e12d17131fbec5cc0d66a306916f20c9af7a5241f1ad9fe61fe55bd5",
+        "src/fintailflow/models/__init__.py": "3491e963aad8f716402688197bb26859f95f6d0b31a31bd7c057613fdf316472",
+        "src/fintailflow/models/asset_token_residual_flow.py": "9578d0d733947bb6c3a9bcce0c50f8e83b216cc99f9b9ca9b9af6e958b5bb0e4",
+        "src/fintailflow/models/policy_flow.py": "0d587422351d4f85bc191241b2b85718a9bd7bab513f32ff0331877f4738ee63",
+        "src/fintailflow/models/conditional_flow.py": "3d4fb3839990af4055509ec23ba9f93a2f132dd53aa2cfd92e4f2fdaee5b0b30",
+        "src/fintailflow/data/__init__.py": "dd2e9d7162fb67fc9995af6ca45933f604653e6aeed5ab78cff390adb157c8b3",
+        "src/fintailflow/data/ff10.py": "1f4574901f16fb51bc2a62a8e37bc503e811573d11ff601496d0b16bfb1616f7",
+        "scripts/run_conditional_rolling_strict.py": "2c9c3e9b54ce1e0af75f2c9506cd2a98aea49dfe7989513c889af8ed022eba40",
+        "scripts/evaluate_seeds.py": "eb8cfcb49c92c215472f27b4390fc0eebb7c27d743e4f400ae25fbe7f30f62a0",
+        "scripts/train_fold.py": "f3591d5adac43828a2e98073262fc7f7798e4362c47bcc10f574814ab49c534b",
+        "scripts/run_counterfactual_nft.py": "c8e5ee912c99f14e6d6aa2587c12f361e68cbba1b93eb942bf3eff6cf6daf299",
+        "scripts/evaluate_multimodal_seeds.py": "4b34f784553e846a2eb46c7965da12e3791bf7b1c350b092d197531db18622cb",
+        "scripts/evaluate_fold.py": "faa1e18f8056884285d12ac7b8bf68e306263c8433792f4d6e74aef7b58bf4a9",
+        "scripts/diagnose_conditioning.py": "8d18fa06e9dbcc5c59b39c74f66d433c6d8e344bc31dac66df27495f95a284fd",
+        "scripts/train_clbc_gate_fold0.py": "d070527fe154a7961621c18de66301947d366adf18135b3d6366487db65d14a4",
+        "scripts/run_multimodal_sft.py": "9ba33f120ebb1e9d004aa9734181a9a651623bef702991621429e4660002e33d",
+        "scripts/diagnose_mode_probabilities.py": "e2f878acdf40bf9f4ebdb4bc8a7eecc8605d941e8d9b3d831fc9208d67653b1e",
+        "scripts/diagnose_sft_weights.py": "5393585d6ab646cfe8afa01f53043f4e4896839e95e4c32dcac3a4792604192d",
+        "scripts/train_conditional_fold.py": "2afeaf1c625a0b4895dfd91dcffbe12c6f5fcbab806ed281447bf5fe56ac8ad7",
+        "scripts/run_cpre_continue.py": "fac657a72d245983a98fa3c0c794373d39fd4d7ccb59b0adf6183f96c072ed86",
+        "scripts/diagnose_reward_alignment.py": "025adea611b45759659d2780dce8596a7935c35cede86295ed5ee5269b45d510",
+        "scripts/run_cpre_multimodal.py": "bd6855830d56441194ff01136938f40f7a5d24b6aa9152918ac317c5e5c86a87",
+        "scripts/run_multimodal_diagnostics.py": "ab8e4bd3ebef8b788cc8f143f1904e8050a2a569ebf8851cbcd1f9d6fd9ca366",
+        "scripts/manage_artifacts.py": "974cb7bd8a3494366233bb4fa97336c89ea3f07814905b3922cad7f3e56f6bf1"
+      },
+      "runtime": {
+        "python": "3.10.20 (main, Jun 11 2026, 15:17:37) [GCC 14.3.0]",
+        "torch": "2.7.1+cu128",
+        "torch_cuda": "12.8",
+        "cudnn": 90701,
+        "deterministic_algorithms": true,
+        "cudnn_benchmark": false,
+        "cudnn_deterministic": true,
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+      },
+      "result_sha256": {
+        "sampling_seeds/seed_comparison.csv": "cc338ce03df2645bea199388fe2f88aa36d436bab445fbc9c25b1eb5d95e0ea9",
+        "baseline_eval_summary.csv": "7db1676b9a6e73dcfcac3499ad9fd37213d295d8454a9f545b16f930c4eee773"
+      },
+      "stage_status": [
+        {
+          "name": "market",
+          "status": "complete"
+        },
+        {
+          "name": "scenarios",
+          "status": "complete"
+        },
+        {
+          "name": "teacher",
+          "status": "complete"
+        },
+        {
+          "name": "direct_v3_bc",
+          "status": "complete"
+        },
+        {
+          "name": "on_policy_bc",
+          "status": "complete"
+        },
+        {
+          "name": "conditional",
+          "status": "complete"
+        },
+        {
+          "name": "independent_replay",
+          "status": "complete"
+        },
+        {
+          "name": "baseline",
+          "status": "complete"
+        }
+      ]
+    }
+  ]
+}

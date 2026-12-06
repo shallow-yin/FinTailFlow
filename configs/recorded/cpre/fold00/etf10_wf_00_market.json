@@ -1,8 +1,0 @@
-{
-  "train_end": 2076,
-  "train_start": 60,
-  "val_end": 2328,
-  "train_samples": 2012,
-  "validation_samples": 252,
-  "horizon_boundary_safe": true
-}

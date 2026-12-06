@@ -1,54 +1,46 @@
-# Reproduction workflows
+# 运行指南
 
-## Independent-fold v2
-
-All nine full folds completed eight stages. Each command starts from scratch in a unique `runs/independent/foldXX/<run-id>/` directory. No warm start, shared Gate, scaler or fitted cache is used. Shared raw data is read-only.
+## 环境与数据
 
 ```bash
 python -m pip install -e '.[dev]'
-CUDA_VISIBLE_DEVICES=0 python scripts/train_fold.py 0
-CUDA_VISIBLE_DEVICES=1 python scripts/train_fold.py 1
+```
+
+按[数据说明](../data/README.md)生成 `data/etf10_daily_returns.csv`。训练入口固定使用这份输入。完整训练使用 CUDA；精确实验环境见[来源记录](../results/published/provenance.json)。
+
+## 单折训练
+
+```bash
 python scripts/train_fold.py 0 --dry-run
+CUDA_VISIBLE_DEVICES=0 python scripts/train_fold.py 0 --smoke
+CUDA_VISIBLE_DEVICES=0 python scripts/train_fold.py 0
 ```
 
-A small `--smoke` option checks wiring only. Full runs use train/validation/test lengths 2016/252/252; fold `f` starts at index `60 + 252*f`. All folds use identical hyperparameters, upstream seed 20261130 and conditional-stage seed 20261201. The manifest records exact arguments, source/data hashes, environment, dates and stage completion.
+fold 为 0–8。每次创建 `runs/independent/foldXX/<run-id>/`，依次执行 Market、情景缓存、Teacher、BC、on-policy BC、条件训练、独立回放和基线回测。完整折使用 2016 / 252 / 252 个交易日，smoke 使用小窗口和少量更新。
 
-Stages: Market → 128 scenarios → risk-budget teacher → Direct V3 BC → on-policy BC → local Gate / Rolling FM / NFT → fresh-process replay → baselines. NFT continuation uses Gate B and complete training-only branches. All nine archived current runs passed fresh-process daily replay and date coverage checks.
+## 重载与 Mean128 评估
 
-## Restore completed runs
-
-Download `fintailflow-independent-folds-v0.2.0.tar.gz` and `SHA256SUMS` from the v0.2.0 Release. Verify the checksum, then extract at the repository root; entries are under `runs/independent/`. Prepare the data described in `data/README.md`.
+从终端输出获取 run 目录，替换下列占位符：
 
 ```bash
-sha256sum -c SHA256SUMS --ignore-missing
-tar -xzf fintailflow-independent-folds-v0.2.0.tar.gz
-PYTHONPATH=src python scripts/evaluate_fold.py runs/independent/fold00/<run-id> --data data/etf10_daily_returns.csv
-PYTHONPATH=src python scripts/summarize_results.py
+PYTHONPATH=src python scripts/evaluate_fold.py runs/independent/fold00/<run-id>
+PYTHONPATH=src python scripts/evaluate_seeds.py runs/independent/fold00/<run-id> --modes mean128 --seeds 0,1,2,3,4
 ```
 
-The data SHA is checked against the original run manifest. Old absolute paths remain in original metadata for provenance; the replay entry point accepts relocated data. Relative artifact hashes and Release checksums preserve the original weights.
+`evaluate_fold.py` 检查原始执行协议的逐日回放一致性；`evaluate_seeds.py` 在固定权重上评估 Mean128。两者执行选择器不同，结果应按各自口径解释。
 
-## Sampling-seed appendix
-
-All nine folds have a five-offset sampling experiment with single and mean128 execution. The summary is `results/independent/supplementary_sampling_seeds.csv`; raw comparison summaries and observed configuration are under each fold's `sampling_seeds/`. These experiments keep training checkpoints fixed.
-
-## Multimodal research branch
-
-Only the maintained fold00 multimodal v2/SFT experiment and its historical initialization dependencies remain. To restore its binary assets, extract `fintailflow-multimodal-dependencies-v0.2.0.tar.gz` at the repository root, prepare the historical data snapshot, then run:
+## 首页结果复核
 
 ```bash
-python scripts/manage_artifacts.py restore-links
-python scripts/manage_artifacts.py verify
+python scripts/summarize_results.py
 ```
 
-`scripts/run_cpre_multimodal.py`, `run_multimodal_sft.py`, `evaluate_multimodal_seeds.py` and the diagnostic scripts remain. The imported historical C-pre helper modules are retained for this dependency; they are not the current training interface. Four-fold legacy launchers and obsolete Fold0 Gate training entry points were removed.
+此命令从仓库中的逐种子和逐折证据表重新计算首页均值，无需模型或 GPU。它不覆盖本地训练目录；新的实验结果应单独导出并标明协议版本。
 
-Optional diagnostic plots require `python -m pip install matplotlib`.
+## 模型与缓存
 
-## Validation
+已发布九折产物可从 [v0.2.0 Release](https://github.com/shallow-yin/FinTailFlow/releases/tag/v0.2.0-independent-folds) 下载，文件说明见 [checkpoints](../checkpoints/README.md)。运行目录保持其原始相对路径，原始行情需自行准备。
 
 ```bash
 PYTHONPATH=src python -m pytest tests
 ```
-
-The suite passed 60 tests after the cleanup. `results/independent/verification.json` records verification of all nine completed runs. Hardware and library changes may affect numerical precision; fixed seeds alone do not guarantee cross-platform bit equality.

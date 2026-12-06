@@ -1,12 +1,12 @@
 # ETF10 data
 
-The current panel contains 4,835 daily simple-return rows and 4,836 adjusted-price rows, beginning in June 2007. Exact file hashes are in `configs/artifact_manifest.json`; the metadata file is retained under `data/processed/etf10_metadata.json`.
+The current panel contains 4,835 daily simple-return rows and 4,836 adjusted-price rows, beginning in June 2007. Each published fold records the input return-file SHA256 in [provenance.json](../results/published/provenance.json). The build script also writes dataset metadata locally.
 
 ## Source and preparation
 
 The archived source is [marketdata/daily_adjclose_wide.csv](https://github.com/manisahni/marketdata/blob/main/daily_adjclose_wide.csv). Its publisher describes prices as adjusted with `yfinance auto_adjust=True`; the original metadata records that as a source claim, not independent verification.
 
-Place the exact source snapshot at `data/raw/daily_adjclose_wide_source.csv`, restore the compatibility alias specified by the manifest, and run:
+Place the source snapshot at `artifacts/daily_adjclose_wide_source.csv` (create the directory first), and run:
 
 ```bash
 python build_etf10_from_adjusted.py

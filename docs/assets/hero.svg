@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-labelledby="title desc">
+<title id="title">FinTailFlow</title>
+<desc id="desc">Conditional flow portfolio policies: market scenarios, rolling plans and daily decisions.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1324"/><stop offset="1" stop-color="#163c49"/></linearGradient><linearGradient id="line"><stop stop-color="#34d399"/><stop offset="1" stop-color="#67e8f9"/></linearGradient></defs>
+<rect width="1280" height="300" rx="22" fill="url(#bg)"/>
+<g fill="none" stroke="#fff" opacity=".045"><path d="M0 60H1280M0 120H1280M0 180H1280M0 240H1280M800 0V300M880 0V300M960 0V300M1040 0V300M1120 0V300M1200 0V300"/></g>
+<g font-family="Segoe UI,Arial,sans-serif"><text x="64" y="64" fill="#6ee7b7" font-size="13" letter-spacing="3">GENERATIVE MODELS / PORTFOLIO DECISIONS</text><text x="60" y="142" fill="#f8fafc" font-size="66" font-weight="700" letter-spacing="-2">FinTailFlow</text><text x="64" y="184" fill="#b9ced8" font-size="20">Market scenarios. Rolling plans. Daily decisions.</text><g fill="#89aaaf" font-size="12" letter-spacing="2"><text x="65" y="251">10 ETFs</text><text x="192" y="251">5-DAY PLANS</text><text x="363" y="251">9-FOLD EVALUATION</text></g></g>
+<g fill="none" stroke="url(#line)" stroke-width="2.5" stroke-linecap="round"><path opacity=".18" d="M800 214C850 210 855 80 900 112S978 230 1020 140S1100 75 1220 55"/><path opacity=".35" d="M800 214C860 214 880 146 920 162S984 194 1040 111S1140 150 1220 84"/><path d="M800 214C862 214 885 177 930 170S1005 189 1045 132S1144 128 1220 74"/></g>
+<g fill="#6ee7b7"><circle cx="800" cy="214" r="5"/><circle cx="930" cy="170" r="5"/><circle cx="1045" cy="132" r="5"/><circle cx="1220" cy="74" r="5"/></g>
+</svg>

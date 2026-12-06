@@ -1,99 +1,89 @@
-# FinTailFlow
+<div align="center">
 
-**面向投资组合决策的条件流生成模型：九折独立训练、滚动计划、学习式门控与可复现评估。**
+![FinTailFlow — Conditional Flow Portfolio Policies](docs/assets/hero.svg)
 
-A reproducible research and engineering project for conditional flow portfolio policies.
+**从市场情景到多日计划，再到逐日可执行的组合决策。**
 
-本项目探索如何把生成式模型输出的多日资产配置计划，转换为每天可执行的持有、延续或修订决策。项目展示既包含模型实验，也包含训练/部署一致性修复、时间泄漏审计、独立实验编排和结果追溯。当前九折实验已完成；这是研究项目代码与实验记录。
+Conditional Flow Matching · Rolling Plans · Closed-loop Execution
 
-## 项目概览
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-Flow%20Matching-EE4C2C?logo=pytorch&logoColor=white)
+![Protocol](https://img.shields.io/badge/Evaluation-9%20Walk--Forward%20Folds-0F766E)
 
-- **数据**：10 个 ETF 的复权日收益，固定顺序 `SPY EFA EEM VNQ TLT IEF LQD GLD DBC BIL`。
-- **任务**：生成 5 日配置计划，每日根据持仓、剩余计划和市场反馈执行 HOLD / KEEP / REVISE。
-- **方法**：Market Flow 生成场景，风险预算 Teacher 提供监督，Direct V3 BC 与 on-policy BC 初始化策略，Rolling Adapter 学习剩余计划条件，NFT 微调策略并以冻结 Gate B 执行。
-- **协议**：九折滚动窗口，每折 2016 / 252 / 252 个训练、验证、测试交易日；10 bps 单边换手成本。
-- **工程**：每折从头训练，独立缓存、权重和标准化统计量；记录源码/数据哈希、随机种子及运行环境；从新进程重载 checkpoint 验证推理。
+[设计与实现](docs/ARCHITECTURE.md) · [运行指南](docs/WORKFLOWS.md) · [实验结果](results/published/README.md) · [模型下载](https://github.com/shallow-yin/FinTailFlow/releases/tag/v0.2.0-independent-folds)
 
-## 方法与完整流程
+</div>
 
-```text
-调整后价格 → 对齐收益序列
-    → 本折 Market Flow → 128 条场景（64 proposal + 64 scoring）
-    → 风险预算 Teacher → Direct V3 BC → on-policy BC
-    → 本折 Gate A → Rolling Adapter / Gate B 交替训练
-    → NFT（条件采样 + 冻结 Gate B 续行，奖励分支限于训练期）
-    → NFT + Gate B 推理 → 新进程重载核验 → 同期基线评估
-```
+## 项目解决什么问题
 
-C-pre 明确定义为 **NFT Flow + Gate B**。Gate C 刷新后的 C-post 是单独的消融比较。多峰 Teacher / SFT 是另一条保留的探索支线，见[多峰协议](docs/multimodal_asset_subset_protocol.md)。
+生成一个资产配置向量只是起点。真实执行还需要处理持仓随价格漂移、旧计划剩余期限、市场反馈以及交易成本。FinTailFlow 将这些因素接入闭环：生成 **5 日配置计划**，每天选择 **持有 HOLD、延续 KEEP、修订 REVISE**，让模型输出对应到明确的交易动作。
 
-## 已完成的九折结果
+项目覆盖数据处理、条件生成模型、行为克隆、Rolling Adapter、DiffusionNFT 训练、门控执行和九折滚动回测。
 
-下表是**九折指标的算术均值**，不是把收益拼接后的 CAGR；每折测试 252 日。所有方法按相同测试日期比较，收益已扣交易成本。
+## 核心设计
 
-| 方法 | 年化净收益 | Net Sharpe | 最大回撤 | 日均换手 |
+| 模块 | 实现 | 解决的问题 |
+|---|---|---|
+| 市场情景 | Market Flow；64 条 proposal + 64 条 scoring 情景 | 用条件情景表示未来多日收益 |
+| 计划生成 | 风险预算 Teacher → Direct Asset-token Flow → on-policy BC | 从当前持仓学习多日配置计划 |
+| 滚动适配 | Rolling Adapter 接收剩余计划、mask、age 与反馈 | 让策略理解已经执行过的计划 |
+| 策略优化 | DiffusionNFT；20 日闭环奖励分支 | 在真实持仓演化与成本下优化策略 |
+| 执行与验证 | HOLD / KEEP / REVISE；Mean128；独立进程回放 | 将生成计划变为可核验的日级决策 |
+
+**数据与协议：**10 个 ETF，九折独立训练；每折 2016 / 252 / 252 个交易日用于训练、验证、测试；交易成本为单边换手的 10 bps。
+
+## 与等权组合的对照
+
+下面展示 **已发布 v0.2.0 的 C-pre（NFT Flow + Gate B）**，使用 Mean128 执行。模型先在每折的 5 个采样种子上取均值，再对九折取算术均值；等权使用相同测试日期和交易成本。采样种子不代表独立训练种子。
+
+| 策略 | 年化净收益 | Net Sharpe | 最大回撤 | 日均换手 |
 |---|---:|---:|---:|---:|
-| A: gate + CL-BC | 6.29% | 0.720 | 10.94% | 1.13% |
-| B: gate + Rolling FM | 6.41% | 0.717 | 10.65% | 1.03% |
-| C-pre: NFT + Gate B | 6.46% | 0.726 | 10.82% | 1.07% |
-| C-post: NFT + Gate C | 6.53% | 0.727 | 10.86% | 1.09% |
+| **FinTailFlow · Mean128** | **6.58%** | 0.751 | 10.79% | 0.43% |
 | Equal Weight | 6.27% | 0.801 | 8.18% | 0.27% |
-| Inverse Volatility | 2.49% | 2.110 | 1.00% | 0.38% |
-| EWMA Teacher | 6.82% | 0.841 | 8.15% | 0.20% |
-| On-policy Direct V3 BC | 4.75% | 0.588 | 11.09% | 2.68% |
 
-当前 C-pre 的平均年化净收益略高于等权，但低于 EWMA Teacher；Sharpe 和回撤也没有全面优于简单基线。项目的主要实证贡献是明确、修复并验证执行协议，而不是声称复杂模型已经取得稳定优势。风险预算与持仓上限用于 Teacher 监督，部署执行未作硬投影，违规比例在完整结果中保留。
+数据来源：[逐折指标](results/published/per_fold.csv) · [逐种子指标](results/published/per_seed.csv) · [运行来源](results/published/provenance.json)。表中年化收益为折均值，不是跨折拼接后的 CAGR。
 
-- [逐折指标](results/independent/summary_by_fold.csv) · [均值与全部风险指标](results/independent/summary_mean.csv)
-- [日期、重载与奖励边界核验](results/independent/verification.json) · [运行来源清单](results/independent/fold_manifest.csv)
-- 每折子目录保存原始日级轨迹、配置、训练历史与奖励审计；保留原始标签，展示表单独记录标签映射。
-- 原始基线 `Direct V3 NFT` 与 `Direct V3 BC` 的日级结果及参数相同（该基线未做 NFT），因此不重复计入；实际 controller 来自 on-policy BC。
-- 已收录[固定 checkpoint 的采样种子附录](results/independent/supplementary_sampling_seeds.csv)：每折 5 个 seed offset，比较 single 与 mean128；它不是独立训练种子实验，也不改变上表口径。
+> 版本说明：本页对应已发布版本；后续 gate-free NFT / G1_state 重构位于 [研究分支](https://github.com/shallow-yin/FinTailFlow/tree/codex/research-portfolio-v0.2.0)，其结果不混入本表。
 
-## 快速复现
+## 值得看的工程实现
 
-Python ≥3.10；实验环境和具体库版本记录于每折 manifest。CUDA 用于完整训练。
+- **时序边界：**按时间切分数据；NFT 分支必须满足 `state_index + branch_days <= train_days`。
+- **独立实验：**每折创建独立模型、缓存、归一化统计量与运行目录，支持通过 `CUDA_VISIBLE_DEVICES` 分配 GPU。
+- **状态执行：**显式维护 plan、age、mask 与漂移持仓，记录交易成本和日级净收益。
+- **结果追溯：**manifest 记录源码与数据 SHA256、种子、环境及阶段状态；从新进程重载权重并核对逐日动作和收益。
+
+代码入口：[训练编排](scripts/train_fold.py) · [滚动训练](scripts/train_conditional_fold.py) · [独立回放](scripts/evaluate_fold.py) · [采样评估](scripts/evaluate_seeds.py)。
+
+## 快速运行
 
 ```bash
 python -m pip install -e '.[dev]'
-# 按 data/README.md 准备数据
-CUDA_VISIBLE_DEVICES=0 python scripts/train_fold.py 0
-# 其他折使用相同入口，可指定独立 GPU 并行运行
-CUDA_VISIBLE_DEVICES=1 python scripts/train_fold.py 1
-# 仅检查命令，不执行训练
+
+# 按 data/README.md 准备数据后，检查单折配置
 python scripts/train_fold.py 0 --dry-run
-# 汇总已完成的九折结果
-PYTHONPATH=src python scripts/summarize_results.py
-# 从本次运行目录重载权重，核验日级推理
-PYTHONPATH=src python scripts/evaluate_fold.py runs/independent/fold00/<run-id> --data data/etf10_daily_returns.csv
-# 测试
+
+# 单折 smoke test / 完整训练
+CUDA_VISIBLE_DEVICES=0 python scripts/train_fold.py 0 --smoke
+CUDA_VISIBLE_DEVICES=0 python scripts/train_fold.py 0
+
+# 从产物目录重载，验证逐日执行
+PYTHONPATH=src python scripts/evaluate_fold.py runs/independent/fold00/<run-id>
+
+# 回归测试 / 重新计算首页结果
 PYTHONPATH=src python -m pytest tests
+python scripts/summarize_results.py
 ```
 
-每次训练创建唯一目录，默认从头执行全部阶段，不隐式复用其他折产物。各折使用相同超参数，只有日期窗口改变。[完整流程与命令](docs/WORKFLOWS.md)。
+[数据准备](data/README.md)与[完整运行指南](docs/WORKFLOWS.md)说明输入文件、Mean128 评估与模型下载。完整训练需要 CUDA；具体实验环境记录于[来源文件](results/published/provenance.json)。
 
-## 仓库结构
+## 代码导航
 
 ```text
-src/fintailflow/       模型、损失、执行状态和共享训练逻辑
-scripts/              训练、推理、汇总和诊断入口
-configs/              产物完整性清单及历史配置
-results/independent/  当前九折主结果与来源证据
-results/multimodal/   多峰探索结果与诊断
-results/legacy/       旧版本摘要，仅作经验记录
-checkpoints/          本地模型文件；大文件通过 Release 发布
-data/                 raw / processed / cache，本地数据不进入源码 Git
-runs/independent/     每折独立运行；下载的运行包也解压至此
-docs/lessons/         失败分析、审计经验与设计取舍
-tests/                状态更新、时间索引、条件采样等回归测试
+src/fintailflow/       模型、训练目标、数据与执行状态
+scripts/              训练、回放、评估与结果汇总入口
+tests/                时间索引、条件采样和执行语义测试
+docs/                 架构说明与运行指南
+results/published/    首页对应的精简结果与来源记录
+data/                 行情准备说明；原始数据保持本地
+checkpoints/          Release 权重与缓存下载说明
 ```
-
-源码、结果表和文档进入 Git；模型/缓存作为 [Release 附件](https://github.com/shallow-yin/FinTailFlow/releases/tag/v0.2.0-independent-folds) 发布。原始行情数据单独准备，见[数据说明](data/README.md)。
-
-## 关键经验与工程能力
-
-1. [训练—部署执行一致性](docs/lessons/01_execution_consistency.md)：Adapter 被绕过、无 Gate 奖励续行和 Gate 特征错位的定位与修复。
-2. [实验协议与结果追溯](docs/lessons/02_experiment_integrity.md)：跨边界奖励、每折独立性、随机种子、重复基线和可重载验证。
-3. [多峰模型的经验](docs/lessons/03_multimodal_findings.md)：模式多样性、经济约束与执行规则之间的区别。
-
-[项目成果导览](docs/PROJECT_OVERVIEW.md) · [历史审计](docs/AUDIT.md) · [局限与待办](docs/LIMITATIONS.md)
